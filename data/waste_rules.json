@@ -1,5 +1,5 @@
 {
-  "version": "2026-12.1",
+  "version": "2026-12.2",
   "disclaimer": "Planning estimates only. Actual waste varies with design, procurement, handling, storage, workmanship, and local rules. Estimated byproduct quantities stay in the schedule's original unit; they are not processor yields or buyer-confirmed transferable quantities. Verify each stream with the project team and qualified waste contractor.",
   "rules": [
     {
@@ -256,8 +256,8 @@
       "matches": [
         "roof tile",
         "roof tiles",
-        "clay tile",
-        "clay tiles"
+        "roofing tile",
+        "roofing tiles"
       ],
       "defaultWastePercent": 3,
       "byproduct": "Tile cuts and surplus tiles",
@@ -292,10 +292,12 @@
         "double glazed",
         "window unit",
         "window units",
-        "glass offcuts",
-        "flat glass",
-        "glazing",
-        "glass"
+        "glazing unit",
+        "glazing units",
+        "insulated glazing unit",
+        "insulated glazing units",
+        "double glazed unit",
+        "double glazed units"
       ],
       "defaultWastePercent": 2,
       "byproduct": "Damaged or surplus glazing units",
@@ -745,6 +747,129 @@
           "type": "Reuse elsewhere",
           "title": "Offer approved products to another project",
           "description": "A receiving project must verify the manufacturer's product documentation and suitability for its intended application."
+        }
+      ]
+    },
+    {
+      "id": "concrete-paving",
+      "name": "Concrete paving slabs",
+      "category": "Concrete",
+      "matches": [
+        "concrete paving slabs",
+        "concrete paving",
+        "concrete pavers",
+        "paving slabs"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Concrete paving cuts and surplus slabs",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Reuse matching intact paving on site",
+          "description": "Retain sound, matching slabs for planned paths or hardstanding where the design and base preparation allow."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer intact slabs for another project",
+          "description": "A reclaimed-material buyer may reuse compatible slabs after checking dimensions, condition, surface, and intended loading."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Recover broken concrete paving",
+          "description": "Keep clean broken slabs separate and check that a permitted processor accepts them as concrete feedstock for secondary aggregate."
+        }
+      ]
+    },
+    {
+      "id": "flat-glass-offcuts",
+      "name": "Clean flat-glass offcuts",
+      "category": "Glass",
+      "matches": [
+        "clean flat glass offcuts",
+        "flat glass offcuts",
+        "glass offcuts",
+        "flat glass"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Clean flat-glass offcuts",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Recycle",
+          "title": "Sort clean flat glass for a specialist recycler",
+          "description": "Keep compatible flat glass separate and send it to a processor that confirms the glass type and accepts the material."
+        },
+        {
+          "priority": 2,
+          "type": "Other industry",
+          "title": "Recover glass for specified products",
+          "description": "After processing and grading, compatible glass may be used for new glass products, abrasives, filtration media, or road-marking products where a receiver approves it."
+        }
+      ]
+    },
+    {
+      "id": "pet-packaging-film",
+      "name": "Identified PET packaging film",
+      "category": "Plastics",
+      "matches": [
+        "identified pet packaging film",
+        "pet packaging film",
+        "polyethylene terephthalate film",
+        "pet film packaging"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Identified PET packaging film",
+      "confidence": "Planning assumption — polymer identification required",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Recycle",
+          "title": "Send identified PET film to a specialist recycler",
+          "description": "A specialist recycler may prepare accepted PET film as feedstock for new polymer products or synthetic fibres."
+        },
+        {
+          "priority": 2,
+          "type": "Other industry",
+          "title": "Use recovered PET in synthetic-fibre manufacturing",
+          "description": "Recovered polymer may supply a textile-fibre producer when the input and process meet its feedstock specification."
+        }
+      ]
+    },
+    {
+      "id": "wood-fibre-insulation",
+      "name": "Wood-fibre insulation",
+      "category": "Insulation",
+      "matches": [
+        "wood fibre insulation",
+        "wood fiber insulation",
+        "wood wool insulation"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Wood-fibre insulation offcuts and unopened surplus",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Reallocate matching unopened packs",
+          "description": "Keep product dry, labelled, and in original packaging; verify type, thickness, fire performance, and design suitability."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer traceable surplus to a retrofit project",
+          "description": "A receiving project must verify the product, condition, dimensions, and current building requirements."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Check manufacturer-specific take-back",
+          "description": "Ask the manufacturer or a specialist recycler whether this specific fibre product is accepted."
         }
       ]
     }

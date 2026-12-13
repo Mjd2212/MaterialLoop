@@ -23,10 +23,9 @@
       "location": "Somerset, UK",
       "profile": "Fictional regional cooperative coordinating soil inputs, farm byproducts, and specialist processors.",
       "buys": [
-        {"tag": "agricultural-gypsum", "material": "Recovered gypsum", "purpose": "Agricultural soil treatment only after specialist recovery, soil assessment, and regulatory checks."},
-        {"tag": "clean-wood-bedding", "material": "Suitable clean wood shavings", "purpose": "Bedding processor review; dry untreated material and appropriate particle size required."},
-        {"tag": "clean-topsoil", "material": "Verified clean topsoil", "purpose": "Land improvement or growing projects; soil test and receiving-site approval required."},
-        {"tag": "excavated-clay", "material": "Tested excavated clay", "purpose": "Referral to a ceramics processor; acceptance depends on composition and testing."}
+        {"tag": "recovered-gypsum", "material": "Recovered gypsum", "purpose": "Agricultural soil treatment only after specialist recovery, soil assessment, and regulatory checks."},
+        {"tag": "clean-wood-bedding", "material": "Processed clean wood shavings", "purpose": "Use only after an accepted processor has prepared dry, untreated feedstock to suitable particle size and animal-health requirements."},
+        {"tag": "clean-topsoil", "material": "Verified clean topsoil", "purpose": "Land improvement or growing projects; soil test and receiving-site approval required."}
       ],
       "sells": [
         {"tag": "screened-topsoil", "material": "Screened topsoil", "purpose": "Available for project landscaping after source and quality checks."},
@@ -40,11 +39,15 @@
       "location": "Gloucestershire, UK",
       "profile": "Fictional timber recovery business sorting construction wood into reuse stock and processor-approved fibre streams.",
       "buys": [
-        {"tag": "clean-wood-bedding", "material": "Suitable clean wood fibre", "purpose": "Dry, untreated, unpainted feedstock only; bedding or processor acceptance and animal-health checks required."},
+        {"tag": "untreated-wood-bedding-feedstock", "material": "Untreated wood for bedding preparation", "purpose": "Dry, untreated, unpainted feedstock only; the processor must size and prepare the material and verify animal-health requirements."},
+        {"tag": "wood-fibre-feedstock", "material": "Clean wood-fibre feedstock", "purpose": "Sorted, dry, untreated wood only; size reduction, moisture, contamination, and manufacturing specifications apply."},
         {"tag": "clean-biomass-wood", "material": "Clean untreated wood", "purpose": "Permitted biomass facility review; excludes treated, painted, glued, and contaminated wood."}
       ],
       "sells": [
-        {"tag": "reclaimed-timber", "material": "Graded reclaimed timber", "purpose": "Available for approved temporary works or fit-out after grade, condition, and dimensions are checked."}
+        {"tag": "reclaimed-timber", "material": "Graded reclaimed timber", "purpose": "Available for approved temporary works or fit-out after grade, condition, and dimensions are checked."},
+        {"tag": "clean-wood-bedding", "material": "Prepared clean wood shavings", "purpose": "Only after processor acceptance, sizing, dust control, and buyer animal-health checks."},
+        {"tag": "biomass-ready-wood", "material": "Prepared biomass wood feedstock", "purpose": "Only clean, permitted material accepted against the biomass facility's fuel specification."},
+        {"tag": "wood-flour-feedstock", "material": "Prepared wood flour and fibre", "purpose": "Available only against a confirmed composite or manufacturing specification."}
       ]
     },
     {
@@ -72,7 +75,9 @@
         {"tag": "hdpe-pipe", "material": "HDPE pipe offcuts", "purpose": "HDPE kept separate from PVC; fittings and contamination removed to the recycler's specification."}
       ],
       "sells": [
-        {"tag": "recycled-plastic-pipe", "material": "Recycled-content HDPE pipe", "purpose": "Available only for a specified approved application with verified performance and project acceptance."}
+        {"tag": "recycled-plastic-pipe", "material": "Recycled-content HDPE pipe", "purpose": "Available only for a specified approved application with verified performance and project acceptance."},
+        {"tag": "recycled-plastic-pellets", "material": "Recycled polymer pellets", "purpose": "Pellet grade and polymer identity must meet the compounder's manufacturing specification."},
+        {"tag": "recycled-hdpe-resin", "material": "Recycled HDPE resin", "purpose": "Only segregated, identified HDPE resin with performance verified for the receiving product."}
       ]
     },
     {
@@ -86,8 +91,206 @@
         {"tag": "non-ferrous-scrap", "material": "Sorted copper and aluminium", "purpose": "Copper, aluminium, and alloys must be separated and identified to buyer specification."}
       ],
       "sells": [
-        {"tag": "recycled-steel", "material": "Verified recycled steel stock", "purpose": "Supplier documentation and structural/product specifications must be checked before use."}
+        {"tag": "recycled-steel", "material": "Verified recycled steel stock", "purpose": "Supplier documentation and structural/product specifications must be checked before use."},
+        {"tag": "refined-nonferrous-metal", "material": "Refined copper and aluminium feedstock", "purpose": "Alloy identity, purity, and the recipient's manufacturing specification must be verified before supply."}
       ]
+    },
+    {
+      "id": "gypsum-recovery-west",
+      "name": "Gypsum Recovery West Ltd",
+      "sector": "Plasterboard and gypsum recovery",
+      "location": "Bristol, UK",
+      "profile": "Fictional specialist processor separating clean plasterboard into recovered gypsum for approved downstream uses.",
+      "buys": [
+        {"tag": "clean-plasterboard", "material": "Clean, dry plasterboard offcuts", "purpose": "Separated loads only; board paper, fixings, insulation, wet material, and contamination are checked against the facility acceptance criteria."}
+      ],
+      "sells": [
+        {"tag": "recovered-gypsum", "material": "Recovered gypsum", "purpose": "Available only after specialist processing and quality checks for a buyer-approved application."}
+      ]
+    },
+    {
+      "id": "southwest-building-reuse",
+      "name": "South West Building Reuse Exchange Ltd",
+      "sector": "Reclaimed building materials",
+      "location": "Bath, UK",
+      "profile": "Fictional reuse merchant matching inspected, serviceable construction products with local retrofit, repair, and building projects.",
+      "buys": [
+        {"tag": "reusable-bricks", "material": "Clean matching whole bricks", "purpose": "Whole, sound bricks only; dimensions, strength, frost resistance, contamination, and intended use are checked."},
+        {"tag": "reusable-roof-tiles", "material": "Intact matching roof tiles", "purpose": "Profile, dimensions, condition, and recipient roof specification must match."},
+        {"tag": "reusable-concrete-pavers", "material": "Intact concrete paving slabs", "purpose": "Dimensions, surface, condition, loading, and receiving-project specification must match."},
+        {"tag": "intact-glazing-units", "material": "Intact reusable glazing units", "purpose": "Dimensions, frames, safety glass, condition, and performance must be checked for a specific receiving project."},
+        {"tag": "unopened-insulation-packs", "material": "Traceable unopened insulation packs", "purpose": "Exact product, thickness, fire and thermal performance, dry condition, and building requirements must match."},
+        {"tag": "returnable-pallets", "material": "Serviceable reusable pallets", "purpose": "Ownership, grade, dimensions, condition, and pallet-network acceptance must be confirmed."}
+      ],
+      "sells": [
+        {"tag": "repaired-pallets", "material": "Inspected and repaired pallets", "purpose": "Only pallets that meet the receiving network's grade, dimensions, repair, ownership, and condition criteria."}
+      ]
+    },
+    {
+      "id": "mendip-road-materials",
+      "name": "Mendip Road Materials Recovery Ltd",
+      "sector": "Asphalt recycling and road materials",
+      "location": "Somerset, UK",
+      "profile": "Fictional road-material processor assessing segregated asphalt planings for compliant reclaimed asphalt products.",
+      "buys": [
+        {"tag": "asphalt-planings", "material": "Segregated asphalt planings", "purpose": "Acceptance depends on source, composition, contamination, permitted handling, mix design, and delivery terms."}
+      ],
+      "sells": [
+        {"tag": "reclaimed-asphalt-mix", "material": "Processed reclaimed asphalt mix", "purpose": "Mix composition, testing, certification, and the receiving roadworks specification must be approved."}
+      ]
+    },
+    {
+      "id": "westside-glazing-recovery",
+      "name": "Westside Glazing Recovery Ltd",
+      "sector": "Glazing deconstruction and glass recovery",
+      "location": "Gloucestershire, UK",
+      "profile": "Fictional specialist assessing glazing assemblies and separating compatible glass from frames and seals for approved recovery routes.",
+      "buys": [
+        {"tag": "damaged-glazing-units", "material": "Damaged glazing units for specialist deconstruction", "purpose": "Unit type and composition must be identified; laminated, coated, sealed, wired, or contaminated units are accepted only where the processor is equipped for them."},
+        {"tag": "flat-glass-offcuts", "material": "Clean flat-glass offcuts", "purpose": "Glass type, coatings, laminates, wire, ceramics, contamination, and processor acceptance must be confirmed."}
+      ],
+      "sells": [
+        {"tag": "flat-glass-cullet", "material": "Separated, graded flat-glass cullet", "purpose": "Only compatible glass that meets a named receiving processor's grade and contamination specifications."}
+      ]
+    },
+    {
+      "id": "mendip-ceramics",
+      "name": "Mendip Clay & Ceramics Ltd",
+      "sector": "Ceramics and tile manufacturing",
+      "location": "Somerset, UK",
+      "profile": "Fictional ceramics manufacturer testing local mineral feedstocks for specific tile and ceramic recipes.",
+      "buys": [
+        {"tag": "ceramic-clay-feedstock", "material": "Tested excavated clay", "purpose": "Representative testing of mineral composition, plasticity, moisture, contaminants, and process fit is required before any acceptance."}
+      ],
+      "sells": [
+        {"tag": "ceramic-body-feedstock", "material": "Approved ceramic body material", "purpose": "Only a manufacturer-approved product with documented composition and intended use."}
+      ]
+    },
+    {
+      "id": "southwest-civil-works",
+      "name": "South West Civil Works Ltd",
+      "sector": "Civil engineering and road maintenance",
+      "location": "Bristol, UK",
+      "profile": "Fictional contractor considering tested secondary aggregates and reclaimed asphalt for approved infrastructure work.",
+      "buys": [
+        {"tag": "recycled-aggregate", "material": "Graded recycled aggregate", "purpose": "Testing, grading, contamination, permitted use, and engineer or client specification must be verified."},
+        {"tag": "reclaimed-asphalt-mix", "material": "Processed reclaimed asphalt mix", "purpose": "Only certified, tested mix accepted for the specific roadworks design and project."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "somerset-mushroom-substrates",
+      "name": "Somerset Mushroom Substrates Ltd",
+      "sector": "Mushroom growing and substrate production",
+      "location": "Somerset, UK",
+      "profile": "Fictional substrate producer evaluating recovered mineral inputs for controlled compost formulations.",
+      "buys": [
+        {"tag": "recovered-gypsum", "material": "Recovered gypsum for substrate recipes", "purpose": "Processor documentation, purity, contaminant limits, formulation fit, and food-production requirements must be verified."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "mendip-bioenergy",
+      "name": "Mendip Bioenergy Ltd",
+      "sector": "Renewable heat and biomass energy",
+      "location": "Somerset, UK",
+      "profile": "Fictional permitted biomass operator reviewing prepared wood feedstock against fuel, emissions, and facility requirements.",
+      "buys": [
+        {"tag": "biomass-ready-wood", "material": "Prepared clean wood biomass feedstock", "purpose": "Facility permit, fuel specification, emissions controls, source, and contamination checks apply; treated wood is not accepted unless specifically permitted."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "west-country-composites",
+      "name": "West Country Circular Composites Ltd",
+      "sector": "Wood-fibre composites manufacturing",
+      "location": "Wiltshire, UK",
+      "profile": "Fictional materials manufacturer evaluating recovered wood flour and fibre for specified composite products.",
+      "buys": [
+        {"tag": "wood-flour-feedstock", "material": "Prepared wood flour and fibre", "purpose": "Particle size, moisture, species, coatings, additives, and product specification must be confirmed."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "circular-polymer-products",
+      "name": "Circular Polymer Products Ltd",
+      "sector": "Consumer goods and construction products",
+      "location": "Cardiff, UK",
+      "profile": "Fictional compounder and manufacturer using selected recycled polymers in specified non-food products.",
+      "buys": [
+        {"tag": "recycled-plastic-pellets", "material": "Sorted recycled plastic pellets", "purpose": "Polymer identity, grade, contamination, product performance, and manufacturing acceptance must be confirmed."},
+        {"tag": "recycled-hdpe-resin", "material": "Recycled HDPE resin", "purpose": "HDPE must be identified and tested for the intended product; PVC and other polymers must not be mixed into the feedstock."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "loopweave-fibres",
+      "name": "LoopWeave Fibre Manufacturing Ltd",
+      "sector": "Synthetic textile fibres",
+      "location": "Cardiff, UK",
+      "profile": "Fictional fibre producer considering only identified, accepted polymer feedstock for synthetic-fibre production.",
+      "buys": [
+        {"tag": "textile-grade-polymer", "material": "Textile-grade recovered polymer", "purpose": "Polymer identity, purity, process compatibility, and fibre specification must be verified; mixed film and PE/PVC contamination are not accepted."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "west-country-vehicle-components",
+      "name": "West Country Vehicle Components Ltd",
+      "sector": "Automotive and electronics manufacturing",
+      "location": "Bristol, UK",
+      "profile": "Fictional manufacturer assessing documented recovered metals for approved non-critical component and product applications.",
+      "buys": [
+        {"tag": "recycled-steel", "material": "Documented recycled steel", "purpose": "Grade, traceability, composition, processing history, and component specification must be verified."},
+        {"tag": "refined-nonferrous-metal", "material": "Refined copper and aluminium feedstock", "purpose": "Alloy identity, purity, supplier documentation, and manufacturing specification must be confirmed."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "west-country-glass-products",
+      "name": "West Country Glass Products Ltd",
+      "sector": "Glass manufacturing and secondary materials",
+      "location": "Gloucestershire, UK",
+      "profile": "Fictional manufacturer evaluating separated flat-glass cullet for approved new products and specialist secondary applications.",
+      "buys": [
+        {"tag": "flat-glass-cullet", "material": "Separated flat-glass cullet", "purpose": "Glass type, grading, coatings, contamination, and the specific product specification determine acceptance."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "clearpane-pet-recovery",
+      "name": "ClearPane PET Recovery Ltd",
+      "sector": "PET film recycling and fibre feedstock",
+      "location": "Cardiff, UK",
+      "profile": "Fictional specialist identifying and processing accepted PET packaging film into textile-grade polymer feedstock.",
+      "buys": [
+        {"tag": "identified-pet-packaging", "material": "Identified PET packaging film", "purpose": "PET polymer identity and purity must be verified; mixed polyethylene film, PVC, labels, and contamination are not accepted."}
+      ],
+      "sells": [
+        {"tag": "textile-grade-polymer", "material": "Textile-grade recovered PET polymer", "purpose": "Only after processing and testing against the receiving fibre manufacturer's specification."}
+      ]
+    },
+    {
+      "id": "west-country-logistics-pool",
+      "name": "West Country Logistics Pool Ltd",
+      "sector": "Pallet pooling and distribution",
+      "location": "Bristol, UK",
+      "profile": "Fictional logistics network reusing inspected pallets for eligible local distribution.",
+      "buys": [
+        {"tag": "repaired-pallets", "material": "Inspected reusable pallets", "purpose": "Ownership, dimensions, grade, repair standard, and network acceptance must be checked."}
+      ],
+      "sells": []
+    },
+    {
+      "id": "somerset-tile-works",
+      "name": "Somerset Tile Works Ltd",
+      "sector": "Ceramic tile manufacturing",
+      "location": "Somerset, UK",
+      "profile": "Fictional tile maker considering documented ceramic-body feedstock in a specified production blend.",
+      "buys": [
+        {"tag": "ceramic-body-feedstock", "material": "Approved ceramic body feedstock", "purpose": "Composition, moisture, contaminants, product performance, and production-trial acceptance must be verified."}
+      ],
+      "sells": []
     }
   ]
 }

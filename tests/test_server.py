@@ -185,9 +185,14 @@ class MaterialApiTests(unittest.TestCase):
         self.assertEqual(concrete["pathways"][0]["type"], "Reuse on this project")
         plasterboard = next(line for line in project["materials"] if line["ruleId"] == "plasterboard")
         self.assertTrue(any("soil conditioner" in application["title"].lower() for application in plasterboard["applications"]))
-        self.assertEqual(plasterboard["buyerMatches"][0]["partnerName"], "Field & Furrow Agricultural Cooperative")
+        self.assertEqual(plasterboard["buyerMatches"][0]["partnerId"], "gypsum-recovery-west")
         self.assertEqual(plasterboard["buyerMatches"][0]["byproduct"], plasterboard["byproduct"])
         self.assertGreater(plasterboard["buyerMatches"][0]["quantity"], 0)
+        gypsum_output = plasterboard["buyerMatches"][0]["processingOutputs"][0]
+        self.assertEqual(gypsum_output["material"], "Recovered gypsum")
+        self.assertEqual(gypsum_output["downstreamMatches"][0]["partnerId"], "field-and-furrow")
+        soil_route = next(application for application in plasterboard["applications"] if "soil conditioner" in application["title"].lower())
+        self.assertEqual(soil_route["downstreamMatches"][0]["partnerId"], "field-and-furrow")
         topsoil = next(line for line in project["materials"] if line["ruleId"] == "screened-topsoil")
         self.assertEqual(topsoil["supplierMatches"][0]["partnerName"], "Field & Furrow Agricultural Cooperative")
         self.assertEqual(topsoil["supplierMatches"][0]["projectMaterial"], "Screened topsoil for landscaping")
@@ -201,6 +206,130 @@ class MaterialApiTests(unittest.TestCase):
         recycled_pipe = next(line for line in project["materials"] if line["ruleId"] == "recycled-plastic-pipe")
         self.assertEqual(recycled_pipe["supplierMatches"][0]["partnerId"], "repoly-works")
         self.assertIsNotNone(recycled_pipe["impactBenchmarks"])
+
+    def test_b2b_matches_show_processing_before_downstream_use(self):
+        _, project = self.get_json("/api/demo-project")
+        timber = next(line for line in project["materials"] if line["ruleId"] == "timber")
+        direct_buyers = {match["partnerId"] for match in timber["buyerMatches"]}
+        self.assertEqual(direct_buyers, {"northbank-timber"})
+        bedding = next(application for application in timber["applications"] if application["industry"] == "Agriculture")
+        self.assertEqual(bedding["downstreamMatches"][0]["partnerId"], "field-and-furrow")
+        energy = next(application for application in timber["applications"] if application["industry"] == "Energy")
+        self.assertEqual(energy["downstreamMatches"][0]["partnerId"], "mendip-bioenergy")
+        plastic = next(line for line in project["materials"] if line["ruleId"] == "plastic-packaging")
+        textile_route = next(application for application in plastic["applications"] if application["industry"] == "Textiles")
+        self.assertEqual(textile_route["downstreamMatches"], [])
+
+        metals = next(line for line in project["materials"] if line["ruleId"] == "reinforcing-steel")
+        self.assertEqual(metals["buyerMatches"][0]["partnerId"], "west-country-metals")
+        metal_route = metals["applications"][0]
+        self.assertEqual(metal_route["downstreamMatches"][0]["partnerId"], "west-country-vehicle-components")
+        self.assertEqual(project["summary"]["buyerMatchCount"], len({
+            (line["id"], match["partnerId"])
+            for line in project["materials"]
+            for match in line["buyerMatches"]
+        }))
+
+    def test_specific_streams_get_specific_rules_and_routes(self):
+        payload = {
+            "name": "Material identity check",
+            "companyName": "Willow Grove Developments Ltd",
+            "homes": 50,
+            "location": "Bristol",
+            "materials": [
+                {"material": "Clean flat-glass offcuts", "quantity": 120, "unit": "kg"},
+                {"material": "Identified PET packaging film", "quantity": 80, "unit": "kg"},
+                {"material": "Wood wool insulation", "quantity": 35, "unit": "m2"},
+                {"material": "Clay floor tiles", "quantity": 50, "unit": "pieces"},
+                {"material": "Concrete paving slabs", "quantity": 100, "unit": "pieces"},
+            ],
+        }
+        status, project = self.post_path("/api/projects", payload)
+        self.assertEqual(status, 201)
+        flat_glass, pet_film, wood_fibre, floor_tiles, concrete_paving = project["materials"]
+        self.assertEqual(flat_glass["ruleId"], "flat-glass-offcuts")
+        self.assertEqual(flat_glass["buyerMatches"][0]["partnerId"], "westside-glazing-recovery")
+        self.assertEqual(flat_glass["applications"][0]["downstreamMatches"][0]["partnerId"], "west-country-glass-products")
+        self.assertEqual(pet_film["ruleId"], "pet-packaging-film")
+        self.assertEqual(pet_film["buyerMatches"][0]["partnerId"], "clearpane-pet-recovery")
+        self.assertEqual(pet_film["applications"][0]["downstreamMatches"][0]["partnerId"], "loopweave-fibres")
+        self.assertEqual(wood_fibre["ruleId"], "wood-fibre-insulation")
+        self.assertEqual(floor_tiles["ruleId"], None)
+        self.assertEqual(floor_tiles["factorSource"], "Needs review")
+        self.assertEqual(concrete_paving["ruleId"], "concrete-paving")
+
+    def test_ambiguous_material_rule_is_left_for_review(self):
+        rules = [
+            {"id": "first", "matches": ["engineered panel"]},
+            {"id": "second", "matches": ["engineered-panel"]},
+        ]
+        self.assertIsNone(server.match_waste_rule("engineered panel", rules))
+        more_specific = [
+            {"id": "concrete", "matches": ["concrete"]},
+            {"id": "block", "matches": ["concrete block"]},
+        ]
+        self.assertEqual(server.match_waste_rule("Concrete block", more_specific)["id"], "block")
+
+    def test_route_tags_are_backed_by_compatible_business_profiles(self):
+        routes = json.loads(server.INDUSTRY_ROUTES_FILE.read_text(encoding="utf-8"))["routesByRule"]
+        rules = server.load_waste_rules()["rules"]
+        partners = server.load_b2b_partners()["partners"]
+        rule_ids = {rule["id"] for rule in rules}
+        self.assertEqual(len(rule_ids), len(rules))
+        self.assertTrue(set(routes).issubset(rule_ids))
+        for rule_id, applications in routes.items():
+            input_tags = {
+                application["buyerTag"]
+                for application in applications
+                if application.get("buyerTag")
+            }
+            rule_processors = [
+                partner
+                for partner in partners
+                if any(
+                    requirement["tag"] in input_tags
+                    for requirement in partner.get("buys", [])
+                )
+            ]
+            for application in applications:
+                buyer_tag = application.get("buyerTag")
+                matching_processors = []
+                if buyer_tag:
+                    matching_processors = [
+                        partner
+                        for partner in partners
+                        if any(
+                            requirement["tag"] == buyer_tag
+                            for requirement in partner.get("buys", [])
+                        )
+                    ]
+                    self.assertTrue(
+                        matching_processors,
+                        f"{rule_id}: {application['title']} has no compatible buyer",
+                    )
+                output_tag = application.get("outputTag")
+                if output_tag:
+                    output_processors = matching_processors if buyer_tag else rule_processors
+                    self.assertTrue(
+                        any(
+                            offer["tag"] == output_tag
+                            for partner in output_processors
+                            for offer in partner.get("sells", [])
+                        ),
+                        f"{rule_id}: {application['title']} has no processor output",
+                    )
+                    self.assertTrue(
+                        any(
+                            partner["id"] != processor["id"]
+                            and any(
+                                requirement["tag"] == output_tag
+                                for requirement in partner.get("buys", [])
+                            )
+                            for partner in partners
+                            for processor in output_processors
+                        ),
+                        f"{rule_id}: {application['title']} has no downstream recipient",
+                    )
 
     def test_project_upload_prefers_specific_rules_applies_override_and_persists(self):
         payload = {
@@ -222,7 +351,7 @@ class MaterialApiTests(unittest.TestCase):
         self.assertEqual(project["materials"][0]["byproductQuantity"], 50)
         self.assertEqual(project["materials"][1]["byproductQuantity"], 4)
         self.assertEqual(project["materials"][1]["factorSource"], "Your override")
-        self.assertEqual(project["materials"][2]["buyerMatches"][0]["partnerId"], "field-and-furrow")
+        self.assertEqual(project["materials"][2]["buyerMatches"][0]["partnerId"], "gypsum-recovery-west")
         self.assertEqual(project["materials"][3]["supplierMatches"][0]["partnerId"], "field-and-furrow")
         self.assertIsNone(project["materials"][4]["byproductQuantity"])
         self.assertEqual(project["summary"]["reviewLines"], 1)

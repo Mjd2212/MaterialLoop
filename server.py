@@ -7,6 +7,7 @@ import re
 import tempfile
 import threading
 import uuid
+from copy import deepcopy
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,8 +18,8 @@ ROOT = Path(__file__).resolve().parent
 PUBLIC_DIR = ROOT / "public"
 DATA_FILE = Path(
     os.environ.get(
-        "AFTERBUILD_DATA_FILE",
-        os.environ.get("MATERIALLOOP_DATA_FILE", ROOT / "data" / "materials_store.json"),
+        "MATERIALLOOP_DATA_FILE",
+        os.environ.get("AFTERBUILD_DATA_FILE", ROOT / "data" / "materials_store.json"),
     )
 )
 MATERIALS_SEED_FILE = ROOT / "data" / "materials.json"
@@ -239,13 +240,47 @@ def normalize_material_name(value: str) -> str:
 
 def match_waste_rule(material_name: str, rules: list[dict]) -> dict | None:
     normalized_name = f" {normalize_material_name(material_name)} "
-    matches = []
+    matches: dict[int, dict[str, dict]] = {}
     for rule in rules:
         for alias in rule["matches"]:
             normalized_alias = normalize_material_name(alias)
             if normalized_alias and f" {normalized_alias} " in normalized_name:
-                matches.append((len(normalized_alias), rule))
-    return max(matches, key=lambda match: match[0])[1] if matches else None
+                matches.setdefault(len(normalized_alias), {})[rule["id"]] = rule
+    if not matches:
+        return None
+    most_specific = matches[max(matches)]
+    return next(iter(most_specific.values())) if len(most_specific) == 1 else None
+
+
+def downstream_matches(
+    processor: dict,
+    output_tag: str,
+    partners: list[dict],
+) -> list[dict]:
+    outputs = [offer for offer in processor.get("sells", []) if offer["tag"] == output_tag]
+    matches = []
+    seen = set()
+    for output in outputs:
+        for partner in partners:
+            if partner["id"] == processor["id"]:
+                continue
+            for requirement in partner.get("buys", []):
+                if requirement["tag"] == output_tag:
+                    key = (partner["id"], output_tag)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    matches.append({
+                        "partnerId": partner["id"],
+                        "partnerName": partner["name"],
+                        "partnerSector": partner["sector"],
+                        "partnerLocation": partner["location"],
+                        "material": output["material"],
+                        "purpose": requirement["purpose"],
+                        "processorId": processor["id"],
+                        "processorName": processor["name"],
+                    })
+    return matches
 
 
 def analyze_schedule_row(
@@ -293,8 +328,8 @@ def analyze_schedule_row(
         "factorSource": "Your override" if override is not None else "Default planning factor",
         "byproductQuantity": quantity,
         "confidence": rule["confidence"],
-        "pathways": rule["pathways"],
-        "applications": industry_routes.get("routesByRule", {}).get(rule["id"], []),
+        "pathways": deepcopy(rule["pathways"]),
+        "applications": deepcopy(industry_routes.get("routesByRule", {}).get(rule["id"], [])),
         "buyerMatches": [],
         "supplierMatches": [],
         "modelEstimate": None,
@@ -304,6 +339,8 @@ def analyze_schedule_row(
     quantity = line["byproductQuantity"]
     applications = line["applications"]
     buyer_matches = []
+    buyer_match_keys = set()
+    partner_by_id = {partner["id"]: partner for partner in partners.get("partners", [])}
     for application in applications:
         buyer_tag = application.get("buyerTag")
         if not buyer_tag:
@@ -311,6 +348,22 @@ def analyze_schedule_row(
         for partner in partners.get("partners", []):
             for requirement in partner.get("buys", []):
                 if requirement["tag"] == buyer_tag:
+                    match_key = (partner["id"], application["title"])
+                    if match_key in buyer_match_keys:
+                        continue
+                    buyer_match_keys.add(match_key)
+                    output_tag = application.get("outputTag")
+                    processing_outputs = []
+                    if output_tag:
+                        for offer in partner.get("sells", []):
+                            if offer["tag"] == output_tag:
+                                processing_outputs.append({
+                                    "material": offer["material"],
+                                    "purpose": offer["purpose"],
+                                    "downstreamMatches": downstream_matches(
+                                        partner, output_tag, partners.get("partners", [])
+                                    ),
+                                })
                     buyer_matches.append({
                         "partnerId": partner["id"],
                         "partnerName": partner["name"],
@@ -322,8 +375,28 @@ def analyze_schedule_row(
                         "quantity": quantity,
                         "unit": row["unit"],
                         "requirements": requirement["purpose"],
+                        "processingOutputs": processing_outputs,
                         "status": "Potential fit — specifications need confirmation",
                     })
+    for application in applications:
+        output_tag = application.get("outputTag")
+        if not output_tag:
+            application["downstreamMatches"] = []
+            continue
+        processors = [
+            partner_by_id[match["partnerId"]]
+            for match in buyer_matches
+            if any(
+                offer["tag"] == output_tag
+                for offer in partner_by_id[match["partnerId"]].get("sells", [])
+            )
+        ]
+        unique_processors = {processor["id"]: processor for processor in processors}
+        application["downstreamMatches"] = list({
+            (match["processorId"], match["partnerId"]): match
+            for processor in unique_processors.values()
+            for match in downstream_matches(processor, output_tag, partners.get("partners", []))
+        }.values())
     supplier_matches = []
     for demand_tag in rule.get("demandTags", []):
         for partner in partners.get("partners", []):
@@ -459,7 +532,10 @@ def validate_project(
             "reviewLines": sum(1 for line in analyzed if not line["ruleId"]),
             "pathwayCount": sum(len(line["pathways"]) for line in analyzed),
             "applicationCount": sum(len(line["applications"]) for line in analyzed),
-            "buyerMatchCount": len(outbound_matches),
+            "buyerMatchCount": len({
+                (match["lineId"], match["partnerId"])
+                for match in outbound_matches
+            }),
             "supplierMatchCount": len(inbound_matches),
         },
     }
@@ -750,7 +826,7 @@ def validate_listing(payload: object) -> tuple[dict | None, str | None]:
 
 
 class MaterialHandler(BaseHTTPRequestHandler):
-    server_version = "AfterBuild/1.0"
+    server_version = "MaterialLoop/1.0"
 
     def _send_json(self, status: int, payload: object) -> None:
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -1029,19 +1105,19 @@ class MaterialHandler(BaseHTTPRequestHandler):
         self._send_json(201, listing)
 
     def log_message(self, format: str, *args: object) -> None:
-        print(f"[AfterBuild] {self.address_string()} - {format % args}")
+        print(f"[MaterialLoop] {self.address_string()} - {format % args}")
 
 
 def main() -> None:
     if not DATA_FILE.exists() and not MATERIALS_SEED_FILE.exists():
         raise FileNotFoundError(f"Seed data not found: {MATERIALS_SEED_FILE}")
     server = ThreadingHTTPServer(("127.0.0.1", PORT), MaterialHandler)
-    print(f"AfterBuild is ready at http://127.0.0.1:{PORT}")
+    print(f"MaterialLoop is ready at http://127.0.0.1:{PORT}")
     print("Press Ctrl+C to stop the server.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping AfterBuild...")
+        print("\nStopping MaterialLoop...")
     finally:
         server.server_close()
 

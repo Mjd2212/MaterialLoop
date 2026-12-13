@@ -3,17 +3,26 @@
   "routesByRule": {
     "plasterboard": [
       {
+        "industry": "Gypsum recovery",
+        "title": "Clean plasterboard for specialist gypsum recovery",
+        "description": "A dedicated gypsum recycler can separate board paper and contaminants, then prepare recovered gypsum for approved secondary uses.",
+        "requirements": "Keep board clean, dry, and segregated. This is a processor route: raw plasterboard is not an agricultural soil conditioner or ready-to-use compost.",
+        "buyerTag": "clean-plasterboard",
+        "outputTag": "recovered-gypsum"
+      },
+      {
         "industry": "Agriculture & soil treatment",
         "title": "Recovered gypsum as a soil conditioner",
         "description": "Recovered calcium sulfate can supply calcium and sulfur and may improve structure or drainage in selected heavy-clay or sodic soils. It generally does not materially change soil pH; use depends on the field soil test and agronomic advice.",
         "requirements": "Gypsum must be recovered and tested; remove board paper, fixings, insulation, paint, and other contaminants. Use only under applicable waste, product, and land-spreading rules. Never assume raw plasterboard offcuts are ready to spread.",
-        "buyerTag": "agricultural-gypsum"
+        "outputTag": "recovered-gypsum"
       },
       {
         "industry": "Mushroom growing",
         "title": "Gypsum for mushroom compost formulations",
         "description": "A specialist substrate producer may use recovered gypsum in a controlled mushroom-compost recipe.",
-        "requirements": "Processor must accept the recovered grade and verify purity and contaminant limits; ordinary mixed plasterboard offcuts are not ready-to-use compost."
+        "requirements": "Only recovered gypsum of an accepted grade can be used; ordinary mixed plasterboard offcuts are not ready-to-use compost.",
+        "outputTag": "recovered-gypsum"
       },
       {
         "industry": "Water treatment",
@@ -28,53 +37,47 @@
         "title": "Suitable clean wood fibre for animal bedding",
         "description": "A bedding processor may turn suitable clean wood shavings or sawdust into livestock or poultry bedding.",
         "requirements": "Only dry, untreated, unpainted, uncontaminated wood in a suitable particle size. Construction timber offcuts are not automatically bedding; confirm animal-health, dust, and buyer requirements.",
-        "buyerTag": "clean-wood-bedding"
+        "buyerTag": "untreated-wood-bedding-feedstock",
+        "outputTag": "clean-wood-bedding"
       },
       {
         "industry": "Energy",
         "title": "Clean wood for biomass fuel",
         "description": "A permitted biomass plant or industrial boiler may accept appropriately prepared clean wood as a fuel.",
-        "requirements": "Exclude treated, painted, glued, laminated, and contaminated wood unless the facility is expressly permitted to accept it. Check fuel specification, emissions controls, and local rules."
+        "requirements": "This route needs a permitted wood processor or biomass facility. Exclude treated, painted, glued, laminated, and contaminated wood unless expressly accepted; check fuel specification, emissions controls, and local rules.",
+        "buyerTag": "clean-biomass-wood",
+        "outputTag": "biomass-ready-wood"
       },
       {
         "industry": "Materials manufacturing",
         "title": "Wood fibre for wood flour or composites",
         "description": "A specialist processor may mill suitable wood into wood flour or fibre for specified composites, plastics, or filtration media.",
-        "requirements": "Requires sorting, size reduction, moisture and contamination checks, and a confirmed manufacturing specification."
-      },
-      {
-        "industry": "Energy & biomass",
-        "title": "Clean wood for a permitted biomass facility",
-        "description": "A permitted biomass plant or industrial boiler may accept suitably prepared clean untreated wood as fuel.",
-        "requirements": "Exclude treated, painted, glued, laminated, or contaminated wood unless a facility is expressly permitted to accept it.",
-        "buyerTag": "clean-biomass-wood"
+        "requirements": "A specialist wood processor must sort and mill suitable clean feedstock. Treated, painted, glued, or contaminated wood is excluded unless specifically accepted.",
+        "buyerTag": "wood-fibre-feedstock",
+        "outputTag": "wood-flour-feedstock"
       }
     ],
     "plastic-packaging": [
       {
-        "industry": "Plastics recycling",
-        "title": "Sorted film into recycled plastic pellets",
-        "description": "Clean, separately collected compatible packaging film can be washed and reprocessed into pellets for new film, bags, or other specified products.",
-        "requirements": "Identify polymer (for example LDPE or HDPE), keep film clean and dry, and confirm the recycler accepts the grade. Mixed or contaminated film may be rejected."
-      },
-      {
         "industry": "Consumer goods & manufacturing",
         "title": "Recycled polymer for outdoor goods and components",
         "description": "A plastics compounder may use suitable recycled polymer in products such as outdoor furniture, automotive components, or other specified consumer and industrial goods.",
-        "requirements": "Requires polymer sorting, processor acceptance, and compliance with the finished product specification."
+        "requirements": "A recycler must first identify and process the polymer into an accepted feedstock; the receiving manufacturer must confirm its product specification.",
+        "outputTag": "recycled-plastic-pellets"
       },
       {
         "industry": "Textiles",
         "title": "Polymer recovery for synthetic fibre",
         "description": "Some recovered plastics can enter synthetic-fibre production when the polymer and recycling process are designed for textile feedstock.",
-        "requirements": "This is not a general outlet for mixed pallet wrap. A confirmed compatible polymer (often PET) and a specialist recycler are required; do not mix PE film or PVC pipe into a PET stream."
+        "requirements": "Conditional route only: the packaging polymer must be identified and explicitly accepted for textile feedstock (often PET). It is not a general outlet for mixed pallet wrap; do not mix PE film or PVC pipe into a PET stream."
       },
       {
         "industry": "Plastics recycling",
         "title": "Clean sorted film for polymer recovery",
         "description": "A specialist recycler may wash and reprocess compatible clean film into recycled polymer feedstock.",
         "requirements": "Identify the polymer, keep the film clean and dry, and confirm the processor's acceptance criteria.",
-        "buyerTag": "plastic-film"
+        "buyerTag": "plastic-film",
+        "outputTag": "recycled-plastic-pellets"
       }
     ],
     "plastic-pipe": [
@@ -95,7 +98,8 @@
         "title": "Segregated pipe offcuts for polymer recovery",
         "description": "A specialist recycler may recover selected HDPE pipe offcuts into recycled resin or approved products.",
         "requirements": "Keep HDPE and PVC separate, identify the polymer, remove fittings, and confirm the recycler's specification.",
-        "buyerTag": "hdpe-pipe"
+        "buyerTag": "hdpe-pipe",
+        "outputTag": "recycled-hdpe-resin"
       }
     ],
     "reinforcing-steel": [
@@ -104,7 +108,8 @@
         "title": "Steel recovered for new products",
         "description": "A metal recycler can send segregated ferrous steel into steelmaking for new construction, automotive, appliance, packaging, or manufacturing products.",
         "requirements": "Keep steel free of mixed waste and confirm the recycler's collection and grade requirements.",
-        "buyerTag": "ferrous-scrap"
+        "buyerTag": "ferrous-scrap",
+        "outputTag": "recycled-steel"
       }
     ],
     "structural-steel": [
@@ -113,7 +118,8 @@
         "title": "Steel recovered for new products",
         "description": "A metal recycler can send segregated ferrous steel into steelmaking for new construction, automotive, appliance, packaging, or manufacturing products.",
         "requirements": "Keep steel free of mixed waste and confirm the recycler's collection and grade requirements.",
-        "buyerTag": "ferrous-scrap"
+        "buyerTag": "ferrous-scrap",
+        "outputTag": "recycled-steel"
       }
     ],
     "copper-aluminium": [
@@ -122,7 +128,8 @@
         "title": "Copper and aluminium back into manufacturing",
         "description": "Clean, separately sorted copper and aluminium can be refined for electrical equipment, electronics, vehicles, appliances, and packaging cans.",
         "requirements": "Identify and segregate each metal and alloy; remove attached fittings where required and confirm the metal buyer's grade and contamination limits.",
-        "buyerTag": "non-ferrous-scrap"
+        "buyerTag": "non-ferrous-scrap",
+        "outputTag": "refined-nonferrous-metal"
       }
     ],
     "excavated-soil": [
@@ -146,21 +153,32 @@
         "title": "Tested clay for a ceramics producer",
         "description": "A manufacturer may assess suitable excavated clay as a raw material for tile, pottery, or another ceramic product.",
         "requirements": "A representative sample must meet the producer's composition, plasticity, moisture, and contamination requirements.",
-        "buyerTag": "excavated-clay"
+        "buyerTag": "ceramic-clay-feedstock",
+        "outputTag": "ceramic-body-feedstock"
       }
     ],
     "window-units": [
       {
-        "industry": "Glass manufacturing & materials",
-        "title": "Suitable flat-glass cullet for recovery",
-        "description": "A specialist processor may make compatible flat-glass cullet for new bottles or jars, or graded glass for specified abrasives, water filtration, and reflective road-marking products.",
-        "requirements": "Separate glass by type; coated, laminated, wired, sealed, or ceramic-contaminated glass may not suit ordinary container-glass recycling. Abrasive, filtration, and road-product uses require confirmed processors, grading, and product specifications."
+        "industry": "Glazing recovery",
+        "title": "Separate glazing assemblies for specialist recovery",
+        "description": "A glazing-aware recovery business can assess intact or damaged units, separate compatible glass from frames and seals, and route recovered components to specialist processors.",
+        "requirements": "This is not ordinary glass recycling. Keep units identified and protected; laminated, coated, wired, sealed, or contaminated glass needs a processor that explicitly accepts it.",
+        "buyerTag": "damaged-glazing-units",
+        "outputTag": "flat-glass-cullet"
       },
       {
-        "industry": "Road products & filtration",
-        "title": "Processed glass for specified secondary products",
-        "description": "Specialist processors may make tested glass abrasive, filtration media, or reflective road-marking products.",
-        "requirements": "This is not a direct use for mixed glazing offcuts. Confirm the processor, grading, product standard, and contamination limits."
+        "industry": "Glass products, abrasives & filtration",
+        "title": "Use recovered flat glass in specified products",
+        "description": "After specialist separation and grading, compatible glass may be used as cullet or processed feedstock for approved glass, abrasive, filtration, or road-marking products.",
+        "requirements": "Only glass recovered and graded to a receiving processor's specification qualifies. Sealed or laminated glazing is not directly interchangeable with clean flat-glass cullet.",
+        "outputTag": "flat-glass-cullet"
+      },
+      {
+        "industry": "Building-material reuse",
+        "title": "Reuse intact glazing in a compatible project",
+        "description": "A reclaimed-building-materials business may match intact glazing units with a repair or retrofit project.",
+        "requirements": "Intact units only. Verify dimensions, frame, safety-glass type, thermal performance, condition, transport, and recipient acceptance.",
+        "buyerTag": "intact-glazing-units"
       }
     ],
     "screened-topsoil": [
@@ -192,7 +210,8 @@
         "title": "Clean concrete for recycled aggregate",
         "description": "A specialist aggregate processor may accept separated concrete for crushing and grading into secondary aggregate.",
         "requirements": "Keep concrete separate, confirm processor acceptance and transport terms, and verify any recovered aggregate against the receiving project specification.",
-        "buyerTag": "concrete-rubble"
+        "buyerTag": "concrete-rubble",
+        "outputTag": "recycled-aggregate"
       }
     ],
     "concrete-blocks": [
@@ -201,7 +220,115 @@
         "title": "Clean masonry for aggregate recovery",
         "description": "A processor may accept clean concrete block offcuts as a mineral feedstock for graded secondary aggregate.",
         "requirements": "Confirm the processor accepts the specific masonry type and check contamination, grading, and delivery requirements.",
-        "buyerTag": "masonry-offcuts"
+        "buyerTag": "masonry-offcuts",
+        "outputTag": "recycled-aggregate"
+      }
+    ],
+    "clay-bricks": [
+      {
+        "industry": "Building-material salvage",
+        "title": "Offer clean, matching whole bricks for reuse",
+        "description": "A reclaimed-material merchant can inspect, sort, and resell sound bricks for repairs, extensions, heritage work, or landscaping.",
+        "requirements": "Whole bricks only; confirm dimensions, strength, frost resistance, contamination, and intended use. Brick cuts and mixed rubble need a separate route.",
+        "buyerTag": "reusable-bricks"
+      }
+    ],
+    "roof-tiles": [
+      {
+        "industry": "Building-material salvage",
+        "title": "Offer intact matching tiles for repair and reuse",
+        "description": "A reclaimed-roofing merchant can match serviceable tiles with repair and retrofit projects.",
+        "requirements": "Intact tiles only; confirm profile, dimensions, condition, and roof specification. Broken tile offcuts need a processor that explicitly accepts them.",
+        "buyerTag": "reusable-roof-tiles"
+      }
+    ],
+    "insulation": [
+      {
+        "industry": "Building reuse & retrofit",
+        "title": "Transfer compatible unopened insulation packs",
+        "description": "A reuse network may place traceable surplus packs with a retrofit or construction project that needs the same product.",
+        "requirements": "Unopened, dry, labelled packs only. Match product, thickness, fire performance, and building requirements; offcuts are not equivalent to packaged stock.",
+        "buyerTag": "unopened-insulation-packs"
+      }
+    ],
+    "asphalt": [
+      {
+        "industry": "Road-material recovery",
+        "title": "Return segregated asphalt planings for processing",
+        "description": "A reclaimed-asphalt processor may screen and incorporate accepted planings into a specified road mix.",
+        "requirements": "Keep asphalt segregated; processor acceptance, contamination checks, permitted handling, mix design, and receiving-project specification apply.",
+        "buyerTag": "asphalt-planings",
+        "outputTag": "reclaimed-asphalt-mix"
+      },
+      {
+        "industry": "Road maintenance",
+        "title": "Use processed reclaimed asphalt in roadworks",
+        "description": "A roadworks contractor may use a compliant reclaimed asphalt product in an approved maintenance or surfacing project.",
+        "requirements": "This is a downstream use after processing, not a direct use of untested planings. Confirm mix certification and project acceptance.",
+        "outputTag": "reclaimed-asphalt-mix"
+      }
+    ],
+    "delivery-pallets": [
+      {
+        "industry": "Pallet pooling & logistics",
+        "title": "Return serviceable pallets to a reuse network",
+        "description": "A pallet-repair or pooling business can inspect, repair, and recirculate eligible pallets.",
+        "requirements": "Confirm ownership, pallet grade and dimensions, contamination, and collection terms. Only serviceable eligible pallets are reusable.",
+        "buyerTag": "returnable-pallets",
+        "outputTag": "repaired-pallets"
+      },
+      {
+        "industry": "Manufacturing & distribution",
+        "title": "Use repaired pallets in another supply chain",
+        "description": "Pallets that pass inspection and repair can return to goods distribution rather than be discarded.",
+        "requirements": "Downstream use depends on pallet grade, repair standard, ownership, and receiving-company acceptance.",
+        "outputTag": "repaired-pallets"
+      }
+    ],
+    "concrete-paving": [
+      {
+        "industry": "Building-material salvage",
+        "title": "Offer intact paving slabs for reuse",
+        "description": "A reclaimed-material business can inspect sound slabs and match them with a suitable repair or hard-landscaping project.",
+        "requirements": "Intact slabs only; check dimensions, surface, condition, loading, and the receiving design.",
+        "buyerTag": "reusable-concrete-pavers"
+      },
+      {
+        "industry": "Concrete recovery",
+        "title": "Process broken paving into secondary aggregate",
+        "description": "A permitted concrete processor may crush and grade accepted clean paving for approved secondary aggregate uses.",
+        "requirements": "Broken concrete only; keep it separate and confirm contamination, processor acceptance, grading, and receiving-project specification.",
+        "buyerTag": "concrete-rubble",
+        "outputTag": "recycled-aggregate"
+      }
+    ],
+    "flat-glass-offcuts": [
+      {
+        "industry": "Glass recovery",
+        "title": "Send clean flat-glass offcuts for processing",
+        "description": "A glass recovery processor may accept specified clean flat-glass offcuts and grade recovered cullet for approved uses.",
+        "requirements": "Keep glass separate and identify coatings, laminates, wire, ceramics, and contamination. Acceptance depends on the processor and receiving product specification.",
+        "buyerTag": "flat-glass-offcuts",
+        "outputTag": "flat-glass-cullet"
+      }
+    ],
+    "pet-packaging-film": [
+      {
+        "industry": "Textile-fibre recovery",
+        "title": "Recover identified PET film for synthetic fibres",
+        "description": "A specialist PET recycler may prepare identified PET packaging film as feedstock for a synthetic-fibre manufacturer.",
+        "requirements": "PET identity and recycler acceptance must be confirmed. Do not mix polyethylene stretch wrap, PVC pipe, or unknown film into a PET stream.",
+        "buyerTag": "identified-pet-packaging",
+        "outputTag": "textile-grade-polymer"
+      }
+    ],
+    "wood-fibre-insulation": [
+      {
+        "industry": "Building reuse & retrofit",
+        "title": "Transfer compatible unopened wood-fibre insulation",
+        "description": "A reuse network may place traceable unopened packs with a project needing the same insulation system.",
+        "requirements": "Unopened, dry, labelled product only. Confirm thickness, fire performance, condition, and recipient acceptance; do not treat offcuts as packaged stock.",
+        "buyerTag": "unopened-insulation-packs"
       }
     ]
   }

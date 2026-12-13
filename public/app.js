@@ -198,11 +198,15 @@ function renderProject(project) {
       const buyer = application.buyerTag
         ? line.buyerMatches.find((match) => match.applicationTitle === application.title)
         : null;
+      const downstream = application.downstreamMatches || [];
+      const processingOutputs = buyer?.processingOutputs || [];
       return `<li class="application-item">
         <div class="application-label"><span>${escapeHtml(application.industry)}</span>${buyer ? `<span class="potential-match-label">BUYER INTEREST: ${escapeHtml(buyer.partnerName)}</span>` : ""}</div>
         <strong>${escapeHtml(application.title)}</strong>
         <p>${escapeHtml(application.description)}</p>
         ${application.requirements ? `<small>${escapeHtml(application.requirements)}</small>` : ""}
+        ${processingOutputs.length ? `<small class="match-chain-note">PROCESSING OUTPUT: ${processingOutputs.map((output) => escapeHtml(output.material)).join(", ")}. Potential downstream businesses are shown on the corresponding application route.</small>` : ""}
+        ${downstream.length ? `<small class="match-chain-note">DOWNSTREAM AFTER PROCESSING: ${downstream.map((match) => `${escapeHtml(match.material)} → ${escapeHtml(match.partnerName)} (${escapeHtml(match.purpose)})`).join("; ")}</small>` : ""}
       </li>`;
     }).join("");
     const estimated = `${formatQuantity(line.byproductQuantity)} ${escapeHtml(line.unit)}`;
@@ -534,7 +538,13 @@ function downloadAnalysis() {
     line.byproduct || "",
     [...line.pathways.map((route) => `${route.type}: ${route.title}`),
       ...line.applications.map((route) => `${route.industry}: ${route.title}`)].join("; ") || "Needs rule review",
-    line.buyerMatches.map((match) => `${match.partnerName} — ${match.status}`).join("; "),
+    line.buyerMatches.map((match) => {
+      const outputs = (match.processingOutputs || []).map((output) => {
+        const recipients = output.downstreamMatches || [];
+        return `${output.material}${recipients.length ? ` → ${recipients.map((recipient) => recipient.partnerName).join(", ")}` : ""}`;
+      });
+      return `${match.partnerName} — ${match.status}${outputs.length ? `; outputs: ${outputs.join(", ")}` : ""}`;
+    }).join("; "),
     line.supplierMatches.map((match) => `${match.partnerName} — ${match.status}`).join("; "),
   ]);
   const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");

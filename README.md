@@ -1,15 +1,15 @@
-# AfterBuild
+# MaterialLoop
 
-AfterBuild is a local-first business-to-business construction byproduct planner. Import a housing development's material schedule, see input quantities beside estimated byproducts, review possible applications in construction and other industries, and inspect potential buyer/supplier relationships. A structured supplier-offer register is secondary to the project report.
+MaterialLoop is a local-first business-to-business construction byproduct planner. Import a housing development's material schedule, see input quantities beside estimated byproducts, review possible applications in construction and other industries, and inspect potential buyer/supplier relationships. A structured supplier-offer register is secondary to the project report.
 
 Preparing a hackathon entry? See [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) for a paste-ready description, Theme Track paragraph, naming ideas, and a timed 2:30 demo-video outline.
 
 ## Run it (Windows)
 
 1. Install **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/). During setup, tick **Add Python to PATH**.
-2. Open this project folder and double-click **`run.bat`**. The app starts in a separate command window and a browser tab opens; keep the **AfterBuild server** window running while you use the demo.
+2. Open this project folder and double-click **`run.bat`**. The app starts in a separate command window and a browser tab opens; keep the **MaterialLoop server** window running while you use the demo.
 3. If the browser does not open, visit **http://127.0.0.1:8000**.
-4. Close the **AfterBuild server** window (or press Ctrl+C) to stop the app.
+4. Close the **MaterialLoop server** window (or press Ctrl+C) to stop the app.
 
 No packages, account, API key, database server, or internet connection are required to run it. The optional Google Fonts connection only changes the typeface; the app has local fallbacks.
 
@@ -32,6 +32,10 @@ This prototype imports CSV exports, not scanned photographs, PDFs, or native Exc
 ## What the engine does (and does not do)
 
 - Matches schedule names against explicit, editable construction material rules in `data/waste_rules.json`. More specific names (for example, *recycled aggregate*) take precedence over broader names (*aggregate*).
+- Connects opportunities with explicit compatibility tags, not word similarity: a route's input tag must match a business's declared material-acceptance tag. For processing routes, an output tag must also match both the processor's listed output and a downstream business's accepted input before the report shows the next step. For example, clean plasterboard can match a gypsum recovery processor first; only recovered gypsum is then linked to the agricultural or mushroom-substrate businesses.
+- Shows the business that can receive the material as a processor separately from a business that may use its processed output. Each link carries its own material, process, and acceptance caveats. A route without a compatible business remains a conditional application idea, not an invented buyer.
+- Treats material names conservatively. The most-specific unique rule wins; if equally specific aliases point to different rules, the row is left unmatched for review. Flat-glass offcuts are distinct from composite window units, PET film is distinct from unspecified packaging film, and ceramic floor tiles are not assumed to be roof tiles.
+- Match quantities are gross planning estimates in the schedule's original unit, not confirmed available stock, processor yield, or buyer-accepted quantity. A potential match still requires a specification, condition, contamination, legal-status, transport, and recipient check.
 - Estimates a byproduct as `schedule quantity x applied waste factor`. The report shows the calculation, the default planning factor, and whether a project override was used. Quantities use the same units as the source schedule.
 - Lists example routes: reuse on this project, reuse elsewhere, recycling, or other-industry applications. Each cross-industry route states its processing, quality, and acceptance caveats.
 - Demonstrates B2B matching among fictional **Willow Grove Developments Ltd**, **Field & Furrow Agricultural Cooperative**, **Northbank Timber Recovery Ltd**, **Avon Circular Aggregates Ltd**, **RePoly Circular Works Ltd**, and **West Country Metals Recovery Ltd**. Partners can be both buyers and suppliers. Matches use explicit material tags and stated requirements, not general word similarity. A match means "potential lead to verify", not an order or confirmed acceptance.
