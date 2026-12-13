@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <meta name="description" content="Import a construction material schedule, estimate byproducts, and find practical reuse and recycling pathways for each stream.">
+    <title>AfterBuild — Project byproduct planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AfterBuild home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>material<span class="brand-light">loop</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#project-engine">Project engine</a>
+        <a class="nav-link" href="#materials">Supplier register</a>
+      </nav>
+      <a class="button button-dark top-action" href="#project-import">Analyze a project <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main>
+      <section class="project-hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="pulse-dot"></span> CONSTRUCTION PROJECT BYPRODUCT PLANNER</div>
+          <h1>Know what comes<br>after the <span>build.</span></h1>
+          <p class="hero-copy">Start with the project material schedule. See where predictable offcuts and surplus could go — before they become waste.</p>
+          <a class="button button-lime hero-cta" href="#project-import">Analyze a project <span aria-hidden="true">↘</span></a>
+          <div class="hero-proof"><span class="avatar-stack"><i>01</i><i>02</i><i>03</i></span><span>Project inputs → byproducts<br>→ practical next-use routes.</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-center"><span class="art-symbol">↗</span><span>INPUTS<br>TO<br><b>AFTERLIVES</b></span></div>
+          <div class="art-note note-top"><span class="note-icon">01</span><span>Project<br>schedule</span></div>
+          <div class="art-note note-bottom"><span class="note-stat">02 → 03</span><span>Byproduct.<br>Next-use routes.</span></div>
+          <span class="floating-shape shape-square"></span><span class="floating-shape shape-circle"></span>
+        </div>
+        <div class="hero-footer"><span>PLAN FOR MATERIALS AT THE PROJECT LEVEL</span><span class="footer-line"></span><span>50-HOME DEMO</span></div>
+      </section>
+
+      <section class="project-section" id="project-engine">
+        <div class="section-heading project-heading">
+          <div id="materials">
+            <div class="eyebrow eyebrow-dark">THE PROJECT ENGINE</div>
+            <h2>One schedule.<br><span>Every material after.</span></h2>
+            <p class="section-subtitle">Import a bill of materials to estimate byproducts and review possible destinations.</p>
+          </div>
+          <div class="engine-badge"><span>RULESET</span><strong id="rules-version">Loading…</strong><small>Transparent planning factors</small></div>
+        </div>
+        <nav class="workspace-tabs" role="tablist" aria-label="Project workspace">
+          <button class="workspace-tab active" role="tab" id="tab-dashboard" aria-selected="true" aria-controls="panel-dashboard" data-tab="dashboard">Dashboard</button>
+          <button class="workspace-tab" role="tab" id="tab-report" aria-selected="false" aria-controls="panel-report" data-tab="report">Material report</button>
+          <button class="workspace-tab" role="tab" id="tab-outcomes" aria-selected="false" aria-controls="panel-outcomes" data-tab="outcomes">Outcomes tracker</button>
+          <button class="workspace-tab" role="tab" id="tab-network" aria-selected="false" aria-controls="panel-network" data-tab="network">Business network</button>
+          <button class="workspace-tab" role="tab" id="tab-suppliers" aria-selected="false" aria-controls="panel-suppliers" data-tab="suppliers">Supplier register</button>
+          <button class="workspace-tab" role="tab" id="tab-import" aria-selected="false" aria-controls="panel-import" data-tab="import">Import schedule</button>
+        </nav>
+        <section class="workspace-panel dashboard-panel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+          <div class="dashboard-heading"><div><span class="step-kicker">PROJECT PERFORMANCE OVERVIEW</span><h3 id="dashboard-project-title">Loading project…</h3><p id="dashboard-project-meta"></p></div><span class="fictional-badge">PLANNING ESTIMATES · NOT VERIFIED RESULTS</span></div>
+          <div class="summary-grid dashboard-kpis" id="dashboard-kpis"></div>
+          <div class="dashboard-grid">
+            <section class="dashboard-card"><div class="dashboard-card-title"><div><span class="step-kicker">INTERNAL CIRCULARITY</span><h4>Best on-site reuse opportunities</h4></div><span class="quiet-label">INDICATIVE VALUES</span></div><div id="reuse-opportunities" class="opportunity-list"></div></section>
+            <section class="dashboard-card"><div class="dashboard-card-title"><div><span class="step-kicker">BUYER INTEREST</span><h4>Matched external demand</h4></div><button class="text-button" type="button" data-open-tab="network">View network ↗</button></div><div id="dashboard-buyer-leads" class="opportunity-list"></div></section>
+          </div>
+          <p class="impact-caveat" id="impact-caveat"></p>
+        </section>
+        <section class="workspace-panel" id="panel-import" role="tabpanel" aria-labelledby="tab-import" hidden>
+        <div class="project-workspace" id="project-import">
+          <div class="import-card">
+            <div class="import-title">
+              <div><span class="step-kicker">01 / PROJECT INPUT</span><h3>Bring in a material schedule</h3></div>
+              <a class="template-link" href="/material_schedule_template.csv" download>Download CSV template ↗</a>
+            </div>
+            <p class="import-copy">Export a spreadsheet as CSV, then upload it or paste the rows below. Keep one material per row.</p>
+            <div class="project-fields">
+              <label class="form-field"><span>Project name</span><input id="project-name" maxlength="100" value="Willow Grove · 50-home estate"></label>
+              <label class="form-field"><span>Number of homes</span><input id="project-homes" type="number" min="1" max="100000" value="50"></label>
+              <label class="form-field full"><span>Construction company</span><input id="project-company" maxlength="120" value="Willow Grove Developments Ltd"></label>
+              <label class="form-field full"><span>Site location</span><input id="project-location" maxlength="100" value="Bristol, UK"></label>
+            </div>
+            <label class="upload-zone" for="schedule-file">
+              <input id="schedule-file" type="file" accept=".csv,text/csv">
+              <span class="upload-icon">↑</span><span><strong>Choose a CSV schedule</strong><small>or drop a .csv file here</small></span><span class="upload-action">Browse</span>
+            </label>
+            <label class="schedule-label" for="schedule-text">Or paste CSV rows <span>Required headers: material, quantity, unit · optional: phase, waste_factor_percent</span></label>
+            <textarea id="schedule-text" class="schedule-text" spellcheck="false" rows="5" placeholder="material,quantity,unit,phase&#10;Ready-mix concrete,2100,m3,Foundations&#10;Plasterboard,18600,m2,Internal walls"></textarea>
+            <div class="import-actions">
+              <p id="import-message" class="import-message" aria-live="polite">Start with your own schedule or load the ready-to-run 50-home demo.</p>
+              <button class="button button-dark" id="analyze-project" type="button">Analyze schedule <span>↗</span></button>
+            </div>
+            <p class="form-error" id="project-error" role="alert" hidden></p>
+          </div>
+          <aside class="engine-notes">
+            <span class="step-kicker">HOW THE ENGINE THINKS</span>
+            <div class="engine-note"><span class="note-number">1</span><div><strong>Recognize the input</strong><p>Match schedule names to a transparent library of material rules. Unknown entries are flagged — never guessed.</p></div></div>
+            <div class="engine-note"><span class="note-number">2</span><div><strong>Estimate a byproduct</strong><p>Apply a visible default factor, or override it with your own project's measured rate.</p></div></div>
+            <div class="engine-note"><span class="note-number">3</span><div><strong>Rank useful routes</strong><p>Show reuse on this project first, then reuse elsewhere, recycling, or recovery.</p></div></div>
+            <button class="demo-link" id="load-demo" type="button">Load the 50-home estate demo <span>→</span></button>
+            <p class="engine-caveat">Factors are planning assumptions, not measured site waste. The schedule is not scaled by home count: quantities are used exactly as entered.</p>
+          </aside>
+        </div>
+        </section>
+
+        <section class="workspace-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+        <div class="analysis-panel" id="analysis-panel" aria-live="polite">
+          <div class="analysis-top">
+            <div>
+              <span class="step-kicker">02 / PROJECT ANALYSIS</span>
+              <div class="analysis-title-row"><h3 id="analysis-title">Loading sample project…</h3><span class="demo-badge" id="demo-badge" hidden>SAMPLE DATA</span></div>
+              <p id="analysis-subtitle" class="analysis-subtitle"></p>
+            </div>
+            <label class="saved-project-picker" id="saved-project-wrap" hidden><span>OPEN SAVED ANALYSIS</span><select id="saved-projects" aria-label="Open a saved project analysis"></select></label>
+          </div>
+          <div class="summary-grid" id="project-summary"></div>
+          <div class="table-heading"><div><h4>Material-to-byproduct map</h4><p>Review the rule, estimate, and suggested destinations for each schedule line.</p></div><button id="download-analysis" class="download-button" type="button">Download this analysis ↗</button></div>
+          <div class="table-heading"><div><h4>Materials &amp; application routes</h4><p>Input quantities and estimated byproducts are shown separately. Application routes are conditional possibilities, not automatic approvals.</p></div></div>
+          <div class="analysis-table-wrap">
+            <table class="analysis-table">
+              <thead><tr><th>PROJECT MATERIAL</th><th>SCHEDULE QUANTITY &amp; ESTIMATED BYPRODUCT</th><th>POSSIBLE APPLICATIONS &amp; B2B MATCHES</th></tr></thead>
+              <tbody id="analysis-rows"></tbody>
+            </table>
+          </div>
+          <p class="analysis-disclaimer" id="analysis-disclaimer"></p>
+        </div>
+        </section>
+        <section class="workspace-panel" id="panel-outcomes" role="tabpanel" aria-labelledby="tab-outcomes" hidden>
+          <div class="dashboard-heading"><div><span class="step-kicker">RECORDED PROJECT ACTIVITY</span><h3>Track recovered materials and value</h3><p>Log completed reuse, redistribution, or recycling actions. These are company-reported records, not independently verified transactions.</p></div><span class="fictional-badge">SCENARIO DATA IS SEPARATE</span></div>
+          <div class="summary-grid tracker-kpis" id="tracker-kpis"></div>
+          <div class="dashboard-card chart-card"><div class="dashboard-card-title"><div><span class="step-kicker">MONTHLY TREND</span><h4>Reported business value &amp; indicative carbon benefit</h4></div><span class="quiet-label">GBP AND tCO₂e · SEPARATE SCALES</span></div><div id="outcomes-chart" class="outcomes-chart"></div><p class="chart-note">Carbon estimates appear only for reported reuse and redistribution, using illustrative virgin-material factors. Recycling is not assigned a carbon saving. Demo scenarios are dashed; recorded company entries are solid.</p></div>
+          <div class="dashboard-grid outcomes-layout">
+            <section class="dashboard-card"><div class="dashboard-card-title"><div><span class="step-kicker">ADD A COMPLETED ACTION</span><h4>Record a recovery outcome</h4></div></div>
+              <form id="outcome-form" class="outcome-form">
+                <label class="form-field full"><span>Project material line</span><select id="outcome-line" name="lineId" required></select></label>
+                <label class="form-field"><span>Recovery outcome</span><select id="outcome-type" name="outcomeType" required><option value="on-site-reuse">Reused on this project</option><option value="redistributed">Redistributed to a buyer</option><option value="recycled">Recycled by a processor</option></select></label>
+                <label class="form-field"><span>Quantity recovered</span><input name="quantity" type="number" min="0.001" step="any" required></label>
+                <label class="form-field full" id="outcome-partner-wrap" hidden><span>Matched buyer / processor</span><select id="outcome-partner" name="partnerId"></select></label>
+                <label class="form-field"><span>Purchase cost avoided (£)</span><input name="avoidedPurchaseGBP" type="number" min="0" max="100000000" step="0.01" value="0"></label>
+                <label class="form-field"><span>Disposal cost avoided (£)</span><input name="avoidedDisposalGBP" type="number" min="0" max="100000000" step="0.01" value="0"></label>
+                <label class="form-field"><span>Action date</span><input name="date" id="outcome-date" type="date" required></label>
+                <div class="full"><p class="outcome-help">Only enter amounts supported by your company's own records. Leave both at £0 if unknown; the tracker will not turn a benchmark into an actual saving.</p><p class="form-error" id="outcome-error" role="alert" hidden></p><button class="button button-dark" type="submit">Save reported outcome ↗</button></div>
+              </form>
+            </section>
+            <section class="dashboard-card"><div class="dashboard-card-title"><div><span class="step-kicker">ACTIVITY LOG</span><h4>Project recovery entries</h4></div></div><div id="outcome-list" class="outcome-list"></div></section>
+          </div>
+          <div class="dashboard-card estimation-card">
+            <div class="dashboard-card-title"><div><span class="step-kicker">HISTORICAL ESTIMATING DATA</span><h4>Teach the planner from measured waste</h4></div><span class="quiet-label">SOURCE REQUIRED</span></div>
+            <p class="estimation-intro">Record the actual waste measured for a material line after work is complete. These records are separate from reuse outcomes above. Add external report figures only when the material, unit, scheduled quantity, home count, and source are clearly documented.</p>
+            <div class="model-readiness" id="model-readiness" aria-live="polite"></div>
+            <div class="dashboard-grid observation-layout">
+              <form id="observation-form" class="outcome-form">
+                <label class="form-field full"><span>Project material line</span><select id="observation-line" name="lineId" required></select></label>
+                <label class="form-field"><span>Measured actual waste</span><input id="observation-quantity" name="actualWasteQuantity" type="number" min="0.001" step="any" required></label>
+                <label class="form-field"><span>Measurement date</span><input id="observation-date" name="observationDate" type="date" required></label>
+                <label class="form-field"><span>Where is this data from?</span><select id="observation-source-type" name="sourceType" required><option value="project-record">Our project records</option><option value="external-report">External report</option></select></label>
+                <label class="form-field"><span>Record / report title and page</span><input name="sourceReference" maxlength="240" required placeholder="e.g. Site waste log, phase 2"></label>
+                <label class="form-field full" id="observation-url-wrap" hidden><span>Report URL (required for external reports)</span><input id="observation-url" name="sourceUrl" type="url" maxlength="500" placeholder="https://"></label>
+                <div class="full"><p class="form-error" id="observation-error" role="alert" hidden></p><button class="button button-dark" type="submit">Save measured waste data ↗</button></div>
+              </form>
+              <div><h5 class="subsection-title">This project's source records</h5><div id="observation-list" class="outcome-list"></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="workspace-panel" id="panel-network" role="tabpanel" aria-labelledby="tab-network" hidden>
+          <div class="dashboard-heading"><div><span class="step-kicker">SYMBIOTIC B2B NETWORK</span><h3>One company's byproduct is another's input</h3><p>Potential buyer and supplier relationships for the selected project, matched by material tags and stated partner requirements.</p></div><span class="fictional-badge">FICTIONAL DEMO BUSINESSES</span></div>
+          <div class="business-matches" id="business-matches"></div>
+        </section>
+      </section>
+
+      <section class="market-section workspace-panel" id="panel-suppliers" role="tabpanel" aria-labelledby="tab-suppliers" hidden>
+      <div>
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark">BUSINESS-TO-BUSINESS SUPPLIER REGISTER</div>
+            <h2>Business surplus <span>&amp; supply.</span></h2>
+            <p class="section-subtitle">A structured demo register of material offers from construction businesses.</p>
+          </div>
+          <div class="market-totals" aria-live="polite">
+            <span class="total-number" id="total-count">—</span>
+            <span class="total-caption">business<br>offers</span>
+          </div>
+        </div>
+        <div class="search-panel">
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="sr-only">Search materials</span>
+            <input id="search-input" type="search" placeholder="Search material, supplier, location or application…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <label class="filter-field">
+            <span class="filter-label">MATERIAL</span>
+            <select id="category-filter" aria-label="Filter by material">
+              <option value="">All materials</option>
+              <option>Concrete</option><option>Timber</option><option>Brick &amp; masonry</option>
+              <option>Metals</option><option>Soil &amp; aggregate</option><option>Glass</option>
+              <option>Gypsum</option><option>Asphalt</option><option>Plastics</option><option>Packaging</option>
+            </select>
+          </label>
+          <label class="filter-field condition-filter">
+            <span class="filter-label">CONDITION</span>
+            <select id="condition-filter" aria-label="Filter by condition">
+              <option value="">Any condition</option>
+              <option>Excellent</option><option>Good</option><option>Fair</option><option>Needs processing</option>
+            </select>
+          </label>
+          <button id="clear-filters" class="clear-filters" type="button" hidden>Clear</button>
+        </div>
+        <div class="results-meta"><span id="results-label">Loading offers…</span><span class="results-location"><span class="location-dot"></span> DEMO BUSINESS REGISTER</span></div>
+        <div class="analysis-table-wrap exchange-table-wrap">
+          <table class="procurement-table">
+            <thead><tr><th>MATERIAL &amp; CONDITION</th><th>AVAILABLE</th><th>SUPPLIER</th><th>LOCATION</th><th>APPLICATIONS</th><th></th></tr></thead>
+            <tbody id="materials-grid" aria-live="polite"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">⌕</div><h3>No matching business offers</h3>
+          <p>Try different filters or clear your search. This demonstration register contains fictional supplier offers.</p>
+          <button class="button button-dark" id="empty-clear">Clear filters</button>
+        </div>
+        <div class="market-bottom"><span>Represent a supplier in this local demo?</span><button class="text-button" data-open-form>Register a business offer <span>↗</span></button></div>
+      </div>
+      </section>
+
+      <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>material<span class="brand-light">loop</span></span></a><span>A student-built project planning demo for a more circular built environment.</span><span>ESTIMATES · VERIFY BEFORE USE</span></footer>
+    </main>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" data-close-dialog aria-label="Close details">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog class="form-dialog" id="form-dialog" aria-labelledby="form-title">
+      <button class="dialog-close" data-close-dialog aria-label="Close form">×</button>
+      <div class="form-heading"><div class="eyebrow eyebrow-dark">BUSINESS-TO-BUSINESS REGISTER</div><h2 id="form-title">Register a business offer.</h2><p>Add a supplier organization and a material offer. Demo records are saved on this device.</p></div>
+      <form id="listing-form">
+        <div class="form-grid">
+          <label class="form-field full"><span>Supplier business</span><input name="company" required maxlength="120" placeholder="e.g. Northside Construction Group"></label>
+          <label class="form-field full"><span>Material name</span><input name="name" required maxlength="80" placeholder="e.g. Reclaimed oak floorboards"></label>
+          <label class="form-field"><span>Material type</span><select name="category" required><option value="">Choose one</option><option>Concrete</option><option>Timber</option><option>Brick &amp; masonry</option><option>Metals</option><option>Soil &amp; aggregate</option><option>Glass</option><option>Gypsum</option><option>Asphalt</option><option>Plastics</option><option>Packaging</option></select></label>
+          <label class="form-field"><span>Condition</span><select name="condition" required><option value="">Choose one</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs processing</option></select></label>
+          <label class="form-field"><span>Quantity</span><input name="quantity" type="number" min="0.01" max="1000000" step="any" required placeholder="e.g. 12"></label>
+          <label class="form-field"><span>Unit</span><select name="unit" required><option>tonnes</option><option>m³</option><option>pieces</option><option>pallets</option><option>kg</option></select></label>
+          <label class="form-field full"><span>Location</span><input name="location" required maxlength="80" placeholder="e.g. Bristol, UK"></label>
+          <label class="form-field full"><span>What could it be reused for?</span><input name="reuseIdea" required maxlength="100" placeholder="e.g. Garden planters or workshop benches"></label>
+          <label class="form-field full"><span>Tell us a little more</span><textarea name="description" required maxlength="500" rows="3" placeholder="Condition, sizes, how it was stored…"></textarea></label>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions"><span>Demo listings are stored locally.</span><button class="button button-dark" type="submit"><span class="submit-label">Publish listing</span><span class="submit-arrow">↗</span></button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

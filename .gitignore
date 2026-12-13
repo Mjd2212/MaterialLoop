@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+
+/data/materials_store.json
+/data/project_outcomes_store.json
+/data/material_observations.json
+/data/projects.json

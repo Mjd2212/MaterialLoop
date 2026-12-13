@@ -1,0 +1,752 @@
+{
+  "version": "2026-12.1",
+  "disclaimer": "Planning estimates only. Actual waste varies with design, procurement, handling, storage, workmanship, and local rules. Estimated byproduct quantities stay in the schedule's original unit; they are not processor yields or buyer-confirmed transferable quantities. Verify each stream with the project team and qualified waste contractor.",
+  "rules": [
+    {
+      "id": "ready-mix-concrete",
+      "name": "Ready-mix concrete",
+      "category": "Concrete",
+      "matches": [
+        "ready mix concrete",
+        "readymix concrete",
+        "ready mixed concrete",
+        "concrete pour",
+        "poured concrete",
+        "concrete"
+      ],
+      "defaultWastePercent": 3,
+      "byproduct": "Surplus or hardened concrete",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Plan pour sequencing to avoid surplus",
+          "description": "Coordinate deliveries between pours and, where mix specifications and timing permit, use suitable fresh surplus in another planned element on this site."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Crushed recycled aggregate",
+          "description": "Keep hardened concrete separate and send it to an approved processor for grading into aggregate where the receiving project specification allows."
+        },
+        {
+          "priority": 3,
+          "type": "Other industry",
+          "title": "Recycled aggregate for roads and landscaping",
+          "description": "A local roadworks or landscaping contractor may be able to use processed aggregate, subject to testing, grading, and specification."
+        }
+      ]
+    },
+    {
+      "id": "concrete-blocks",
+      "name": "Concrete blocks",
+      "category": "Concrete",
+      "matches": [
+        "concrete block",
+        "concrete blocks",
+        "blockwork",
+        "concrete masonry unit",
+        "cmu"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Block cuts and surplus blocks",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Transfer intact surplus to another plot",
+          "description": "Track unopened packs and intact units so they can be transferred to later plots or another work package with the same block specification."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Salvage clean, intact blocks",
+          "description": "Offer unused whole blocks to a nearby construction project after checking dimensions, strength class, and storage condition."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Crush clean offcuts",
+          "description": "Separate masonry offcuts for a permitted processor; crushed output may be usable as aggregate if it meets the receiving specification."
+        }
+      ]
+    },
+    {
+      "id": "clay-bricks",
+      "name": "Clay bricks",
+      "category": "Brick & masonry",
+      "matches": [
+        "clay brick",
+        "clay bricks",
+        "facing brick",
+        "facing bricks",
+        "brickwork",
+        "brick"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Brick cuts and surplus bricks",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Use whole surplus in site landscaping",
+          "description": "Keep matching intact bricks for paths, edging, or other designed features on the housing site, subject to the landscape design."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Salvage matching whole bricks",
+          "description": "Offer clean, matching bricks to local repair, heritage, or small-build projects. Check dimensions, frost resistance, and intended use."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Recover clean masonry",
+          "description": "Separate brick from mixed waste for an approved masonry recycler; processed material may be accepted as secondary aggregate."
+        }
+      ]
+    },
+    {
+      "id": "timber",
+      "name": "Construction timber",
+      "category": "Timber",
+      "matches": [
+        "timber",
+        "softwood",
+        "hardwood",
+        "roof truss",
+        "roof trusses",
+        "wood"
+      ],
+      "defaultWastePercent": 10,
+      "byproduct": "Timber offcuts and surplus lengths",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Cutting lists and temporary works",
+          "description": "Plan standard lengths and retain clean, untreated, undamaged offcuts for suitable temporary works or later tasks on site."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Share reusable lengths with a local workshop",
+          "description": "Keep usable timber dry, sorted by size, and free of hazardous coatings or fixings before offering it to a joinery or community workshop."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Separate clean timber for panel-board recovery",
+          "description": "A wood recycler may accept suitable clean timber for chipboard or other recovered-wood products. Treated or painted wood needs separate checks."
+        }
+      ]
+    },
+    {
+      "id": "plasterboard",
+      "name": "Plasterboard",
+      "category": "Gypsum",
+      "matches": [
+        "plasterboard",
+        "drywall",
+        "gypsum board",
+        "gypsum plasterboard"
+      ],
+      "defaultWastePercent": 8,
+      "byproduct": "Plasterboard offcuts and damaged boards",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Reuse full boards between plots",
+          "description": "Protect clean, dry, undamaged boards and transfer standard sizes to later plots or rooms before opening new packs."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Return clean gypsum offcuts",
+          "description": "Keep gypsum waste dry and separate from insulation and general waste; check local gypsum recycler acceptance and collection rules."
+        },
+        {
+          "priority": 3,
+          "type": "Other industry",
+          "title": "Recover gypsum for new products",
+          "description": "A specialist processor may recover gypsum for new plasterboard or other approved uses, depending on local facilities and material quality."
+        }
+      ]
+    },
+    {
+      "id": "reinforcing-steel",
+      "name": "Reinforcing steel",
+      "category": "Metals",
+      "matches": [
+        "reinforcing steel",
+        "reinforcement bar",
+        "reinforcement bars",
+        "rebar",
+        "steel reinforcement"
+      ],
+      "defaultWastePercent": 3,
+      "byproduct": "Rebar cut-offs",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Coordinate bar schedules across plots",
+          "description": "Review cut lengths with the engineer and steel fixer so suitable offcuts can be used in another designed element without compromising the approved design."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Return segregated steel for remelting",
+          "description": "Collect ferrous offcuts separately and use a metal recycler; steel is widely recyclable when kept out of mixed waste."
+        },
+        {
+          "priority": 3,
+          "type": "Other industry",
+          "title": "Supply a local metal fabricator",
+          "description": "A fabricator may accept suitable clean offcuts as workshop stock after checking grade, dimensions, and traceability requirements."
+        }
+      ]
+    },
+    {
+      "id": "structural-steel",
+      "name": "Structural steel",
+      "category": "Metals",
+      "matches": [
+        "structural steel",
+        "steel beam",
+        "steel beams",
+        "steelwork",
+        "steel sections"
+      ],
+      "defaultWastePercent": 2,
+      "byproduct": "Steel section offcuts",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Coordinate section lengths before fabrication",
+          "description": "Ask the steelwork designer and fabricator to optimize cutting and identify reusable lengths for secondary steelwork on the same development."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer traceable sections to another project",
+          "description": "Some sections may be reused where grade, condition, dimensions, testing, and structural approvals can be verified."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Recover clean steel offcuts",
+          "description": "Segregate steel offcuts for metal recycling and remelting when direct reuse is not suitable."
+        }
+      ]
+    },
+    {
+      "id": "roof-tiles",
+      "name": "Roof tiles",
+      "category": "Brick & masonry",
+      "matches": [
+        "roof tile",
+        "roof tiles",
+        "clay tile",
+        "clay tiles"
+      ],
+      "defaultWastePercent": 3,
+      "byproduct": "Tile cuts and surplus tiles",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Retain matching spare tiles",
+          "description": "Keep intact matching tiles for repairs across the housing plots and transfer unopened packs between homes using the same roof specification."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer intact tiles for roof repairs",
+          "description": "Clean, matching surplus tiles can help local repair projects where profile, dimensions, and condition are suitable."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Check acceptance as mineral waste",
+          "description": "Ask a local processor whether clean tile offcuts are accepted for crushing into secondary aggregate; acceptance varies by facility."
+        }
+      ]
+    },
+    {
+      "id": "window-units",
+      "name": "Window and glazing units",
+      "category": "Glass",
+      "matches": [
+        "double glazing",
+        "double glazed",
+        "window unit",
+        "window units",
+        "glass offcuts",
+        "flat glass",
+        "glazing",
+        "glass"
+      ],
+      "defaultWastePercent": 2,
+      "byproduct": "Damaged or surplus glazing units",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Transfer unopened matching units",
+          "description": "Keep correctly specified, undamaged units protected and check whether another plot needs the same size, frame, and performance rating."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer intact units for a matching retrofit",
+          "description": "A retrofit or greenhouse project may reuse intact units only after dimensions, safety glass type, and performance requirements are checked."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Use a glazing-aware recycler",
+          "description": "Separate glass by type and ask a specialist; laminated, coated, and sealed units are not always accepted by ordinary glass recycling."
+        }
+      ]
+    },
+    {
+      "id": "insulation",
+      "name": "Construction insulation",
+      "category": "Insulation",
+      "matches": [
+        "insulation",
+        "mineral wool",
+        "rock wool",
+        "glass wool",
+        "eps insulation",
+        "pir board",
+        "insulation board"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Insulation offcuts and unopened surplus",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Reallocate unopened packs between plots",
+          "description": "Keep products dry, labelled, and in original packaging; verify the exact product and thickness against the receiving plot specification."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer clean surplus to a local retrofit project",
+          "description": "A community retrofit or self-build may use unopened, traceable surplus if it meets current fire, thermal, and building requirements."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Check product-specific take-back",
+          "description": "Ask the manufacturer or a specialist recycler about take-back. Different insulation types need different handling and are not interchangeable."
+        }
+      ]
+    },
+    {
+      "id": "excavated-soil",
+      "name": "Excavated soil",
+      "category": "Soil & aggregate",
+      "matches": [
+        "excavated soil",
+        "topsoil",
+        "subsoil",
+        "earthworks",
+        "excavation",
+        "soil"
+      ],
+      "defaultWastePercent": 10,
+      "byproduct": "Surplus excavated soil",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Balance cut and fill across the site",
+          "description": "Compare excavation and landscape levels early; reuse suitable soil on site only after geotechnical and contamination checks."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer verified clean soil to a nearby project",
+          "description": "A landscaping or restoration project may accept suitable soil if its classification, quality, transport, and local rules allow."
+        },
+        {
+          "priority": 3,
+          "type": "Other industry",
+          "title": "Support restoration or growing projects",
+          "description": "Potential landscaping or growing uses require independent soil-quality testing and confirmation of suitability for the proposed use."
+        }
+      ]
+    },
+    {
+      "id": "asphalt",
+      "name": "Asphalt and paving",
+      "category": "Asphalt",
+      "matches": [
+        "asphalt",
+        "tarmac",
+        "bitmac",
+        "paving"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Asphalt planings and paving offcuts",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Coordinate paving quantities and phases",
+          "description": "Avoid over-ordering and check whether suitable recovered material can be used in the development's roads or paths to the approved specification."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Return planings to asphalt production",
+          "description": "Keep planings segregated and contact a local asphalt producer about reclaimed asphalt acceptance and mix requirements."
+        },
+        {
+          "priority": 3,
+          "type": "Other industry",
+          "title": "Supply a roadworks contractor",
+          "description": "Road maintenance teams may use processed reclaimed asphalt where material quality, testing, and project specifications permit."
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "name": "Construction packaging",
+      "category": "Packaging",
+      "matches": [
+        "packaging",
+        "pallet",
+        "pallets",
+        "cardboard",
+        "plastic wrap",
+        "shrink wrap"
+      ],
+      "defaultWastePercent": 10,
+      "byproduct": "Packaging and pallet losses",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Return reusable pallets and stillages",
+          "description": "Track supplier-owned pallets and stillages so they can be returned or reused on subsequent deliveries."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Share serviceable pallets locally",
+          "description": "Clean, undamaged standard pallets may be useful to local community groups or small businesses."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Separate cardboard, film, and wood",
+          "description": "Keep packaging streams clean and separate; confirm local recycling collection and supplier take-back options."
+        }
+      ]
+    },
+    {
+      "id": "delivery-pallets",
+      "name": "Reusable delivery pallets",
+      "category": "Packaging",
+      "matches": [
+        "reusable delivery pallets",
+        "delivery pallets",
+        "wooden pallets"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Damaged or surplus delivery pallets",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Return pallets to the supplier pool",
+          "description": "Track ownership and pallet condition, then return serviceable pallets to the supplier or reuse them across later project deliveries."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer standard pallets to a local pallet network",
+          "description": "A pallet repair or pooling business may collect suitable standard pallets after checking grade, dimensions, and ownership."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Repair or recycle damaged pallets",
+          "description": "Ask a pallet repairer to recover serviceable boards or send non-repairable untreated pallets to an approved wood recycler."
+        }
+      ]
+    },
+    {
+      "id": "plastic-packaging",
+      "name": "Clean plastic packaging film",
+      "category": "Plastics",
+      "matches": [
+        "clean plastic packaging",
+        "plastic packaging",
+        "stretch wrap",
+        "shrink wrap",
+        "pallet wrap",
+        "pallet covers",
+        "plastic film"
+      ],
+      "defaultWastePercent": 100,
+      "byproduct": "Separated packaging film",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Reduce and return packaging at delivery",
+          "description": "Ask suppliers to reduce wrap and take back clean reusable packaging; separate film from mixed site waste at the point of unpacking."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Collect compatible film for reprocessing",
+          "description": "Keep clean, dry film separate and identify polymer so a film recycler can confirm acceptance and processing."
+        }
+      ]
+    },
+    {
+      "id": "plastic-pipe",
+      "name": "Plastic pipe offcuts",
+      "category": "Plastics",
+      "matches": [
+        "hdpe pipe",
+        "hdpe pipe offcuts",
+        "pvc pipe",
+        "pvc pipe offcuts",
+        "plastic pipe",
+        "plastic pipe offcuts"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Plastic pipe cuts and surplus lengths",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Keep matching usable lengths for later plots",
+          "description": "Identify the polymer, diameter, pressure class, and approved use before transferring clean, undamaged lengths to another plot."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Segregate pipe by polymer",
+          "description": "Keep HDPE and PVC separate and contact a specialist pipe recycler; mixed polymers can contaminate recycling streams."
+        }
+      ]
+    },
+    {
+      "id": "copper-aluminium",
+      "name": "Copper and aluminium offcuts",
+      "category": "Metals",
+      "matches": [
+        "copper wiring",
+        "copper wire",
+        "copper offcuts",
+        "aluminium window",
+        "aluminum window",
+        "aluminium offcuts",
+        "aluminum offcuts",
+        "copper",
+        "aluminium",
+        "aluminum"
+      ],
+      "defaultWastePercent": 3,
+      "byproduct": "Separately sorted copper or aluminium offcuts",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Retain traceable stock for approved work",
+          "description": "Reuse only where the project designer confirms the same material grade, condition, and application are suitable."
+        },
+        {
+          "priority": 2,
+          "type": "Recycle",
+          "title": "Keep copper and aluminium separate",
+          "description": "Separate each metal and alloy for a specialist non-ferrous recycler; do not combine copper with aluminium or steel."
+        }
+      ]
+    },
+    {
+      "id": "excavated-clay",
+      "name": "Excavated clay",
+      "category": "Soil & aggregate",
+      "matches": [
+        "excavated clay",
+        "clay excavation",
+        "ceramic clay",
+        "excavated clay soil"
+      ],
+      "defaultWastePercent": 10,
+      "byproduct": "Surplus excavated clay",
+      "confidence": "Planning assumption",
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Assess cut-and-fill reuse",
+          "description": "A geotechnical engineer should confirm whether the material is suitable for designed earthworks on this site."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Ask a ceramics producer to test a sample",
+          "description": "A tile or ceramics manufacturer can assess a representative sample against its clay-body specification."
+        },
+        {
+          "priority": 3,
+          "type": "Recycle",
+          "title": "Identify a permitted soil or mineral processor",
+          "description": "Check classification, contaminants, moisture, and local facility acceptance before transport."
+        }
+      ]
+    },
+    {
+      "id": "screened-topsoil",
+      "name": "Screened landscaping topsoil",
+      "category": "Soil & aggregate",
+      "matches": [
+        "screened topsoil",
+        "landscaping topsoil",
+        "topsoil for landscaping",
+        "topsoil"
+      ],
+      "defaultWastePercent": 5,
+      "byproduct": "Surplus or damaged topsoil from handling",
+      "confidence": "Planning assumption",
+      "demandTags": [
+        "screened-topsoil"
+      ],
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Reallocate screened soil between plots",
+          "description": "Keep quality records and coordinate landscape phases so surplus suitable topsoil is used where the approved soil specification allows."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer verified topsoil to a nearby landscape project",
+          "description": "Confirm soil test, source, contamination and invasive-species checks, receiving-site approval, and local rules."
+        }
+      ]
+    },
+    {
+      "id": "recycled-aggregate",
+      "name": "Recycled construction aggregate",
+      "category": "Soil & aggregate",
+      "matches": [
+        "recycled aggregate",
+        "recycled construction aggregate",
+        "recycled sub-base aggregate"
+      ],
+      "defaultWastePercent": 2,
+      "byproduct": "Aggregate surplus or grading rejects",
+      "confidence": "Planning assumption",
+      "demandTags": [
+        "recycled-aggregate"
+      ],
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Transfer suitable aggregate to later work packages",
+          "description": "Check the aggregate grading, source documentation, and receiving work package specification before transferring stock between plots."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer compliant surplus to a local civil works project",
+          "description": "A road, drainage, or landscaping project may accept correctly graded aggregate where its engineer and local requirements permit."
+        }
+      ]
+    },
+    {
+      "id": "reclaimed-timber",
+      "name": "Graded reclaimed timber",
+      "category": "Timber",
+      "matches": [
+        "graded reclaimed timber",
+        "reclaimed timber",
+        "reclaimed wood"
+      ],
+      "defaultWastePercent": 3,
+      "byproduct": "Reclaimed timber offcuts or surplus lengths",
+      "confidence": "Planning assumption",
+      "demandTags": [
+        "reclaimed-timber"
+      ],
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Use verified stock in temporary works or fit-out",
+          "description": "Confirm grade, dimensions, condition, fixings, and intended use with the project team before allocation."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer suitable lengths to a local workshop",
+          "description": "A receiving project must verify the manufacturer's product documentation and suitability for its intended application."
+        }
+      ]
+    },
+    {
+      "id": "recycled-plastic-pipe",
+      "name": "Recycled-content HDPE pipe",
+      "category": "Plastics",
+      "matches": [
+        "recycled content hdpe pipe",
+        "recycled-content hdpe pipe",
+        "recycled hdpe pipe",
+        "recycled plastic pipe"
+      ],
+      "defaultWastePercent": 3,
+      "byproduct": "Pipe cuts and surplus recycled-content pipe",
+      "confidence": "Planning assumption",
+      "demandTags": [
+        "recycled-plastic-pipe"
+      ],
+      "pathways": [
+        {
+          "priority": 1,
+          "type": "Reuse on this project",
+          "title": "Coordinate pipe lengths across plots",
+          "description": "Check product certification, pressure class, diameter, and design approval before transferring unused lengths to another plot."
+        },
+        {
+          "priority": 2,
+          "type": "Reuse elsewhere",
+          "title": "Offer approved products to another project",
+          "description": "A receiving project must verify the manufacturer's product documentation and suitability for its intended application."
+        }
+      ]
+    }
+  ]
+}

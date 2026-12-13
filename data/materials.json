@@ -1,0 +1,210 @@
+[
+  {
+    "id": "mat-concrete-01",
+    "company": "Clyde Reclaim & Aggregates Ltd",
+    "name": "Demolition concrete",
+    "category": "Concrete",
+    "quantity": 42,
+    "unit": "tonnes",
+    "location": "Bristol, UK",
+    "condition": "Good",
+    "description": "Clean concrete from a recently demolished warehouse slab. Reinforcement has been removed; pieces are mixed sizes.",
+    "reuseIdea": "Crush into aggregate for sub-bases",
+    "pathways": [
+      {
+        "title": "Recycled road sub-base",
+        "sector": "Construction",
+        "description": "Crush and grade the concrete into recycled aggregate for temporary roads, paths, or sub-base layers.",
+        "type": "reuse"
+      },
+      {
+        "title": "Permeable garden paths",
+        "sector": "Landscaping",
+        "description": "Use appropriately sized crushed concrete as a free-draining base layer beneath garden paths and hardstanding.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-timber-02",
+    "company": "Northgate Site Services Ltd",
+    "name": "Scaffold boards",
+    "category": "Timber",
+    "quantity": 86,
+    "unit": "pieces",
+    "location": "Manchester, UK",
+    "condition": "Good",
+    "description": "Mixed-length softwood boards from a refurbishment. Most are straight, with some screw holes and paint marks.",
+    "reuseIdea": "Workshop shelving or furniture",
+    "pathways": [
+      {
+        "title": "Workshop shelving & benches",
+        "sector": "Construction",
+        "description": "Reuse intact boards for site storage, workbenches, or shelving after checking for damage and removing fixings.",
+        "type": "reuse"
+      },
+      {
+        "title": "Upcycled furniture",
+        "sector": "Furniture making",
+        "description": "Select the cleanest boards for tables, planters, or shelving. Sand and finish to suit the intended use.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-brick-03",
+    "company": "York Heritage Materials Ltd",
+    "name": "Reclaimed red bricks",
+    "category": "Brick & masonry",
+    "quantity": 2.4,
+    "unit": "tonnes",
+    "location": "Leeds, UK",
+    "condition": "Excellent",
+    "description": "Hand-cleaned, matching red clay bricks salvaged from an old garden wall. Around 1,000 bricks available.",
+    "reuseIdea": "Feature walls and garden edging",
+    "pathways": [
+      {
+        "title": "Repair and extension work",
+        "sector": "Construction",
+        "description": "Matching reclaimed bricks can blend into repairs or small extensions. Verify dimensions, strength, and local requirements.",
+        "type": "reuse"
+      },
+      {
+        "title": "Garden features",
+        "sector": "Landscaping",
+        "description": "Use for raised beds, edging, outdoor ovens, or decorative garden walls.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-steel-04",
+    "company": "Midlands Steel Recovery Ltd",
+    "name": "Structural steel offcuts",
+    "category": "Metals",
+    "quantity": 1.8,
+    "unit": "tonnes",
+    "location": "Birmingham, UK",
+    "condition": "Good",
+    "description": "Short lengths of mild-steel beam and angle from a fit-out. Stored indoors and free of significant corrosion.",
+    "reuseIdea": "Fabricated brackets and supports",
+    "pathways": [
+      {
+        "title": "Small structural fabrications",
+        "sector": "Construction",
+        "description": "Sort by profile and length for brackets, supports, or secondary steelwork. Confirm grade and structural suitability.",
+        "type": "reuse"
+      },
+      {
+        "title": "Metalworking stock",
+        "sector": "Manufacturing",
+        "description": "Short offcuts can supply workshop jigs, fixtures, and small fabrication projects.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-soil-05",
+    "company": "Greenbank Soil & Landscape Ltd",
+    "name": "Screened topsoil",
+    "category": "Soil & aggregate",
+    "quantity": 18,
+    "unit": "m³",
+    "location": "Nottingham, UK",
+    "condition": "Excellent",
+    "description": "Stored topsoil from a housing development, screened and free of visible rubble. Source checks available on request.",
+    "reuseIdea": "Community garden growing beds",
+    "pathways": [
+      {
+        "title": "Site landscaping",
+        "sector": "Construction",
+        "description": "Suitable for landscape reinstatement and planting beds, subject to project soil specification.",
+        "type": "reuse"
+      },
+      {
+        "title": "Community growing spaces",
+        "sector": "Urban agriculture",
+        "description": "Potential growing medium for community gardens and raised beds after checking soil quality and suitability.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-glass-06",
+    "company": "City Circular Fit-Outs Ltd",
+    "name": "Window glass units",
+    "category": "Glass",
+    "quantity": 24,
+    "unit": "pieces",
+    "location": "London, UK",
+    "condition": "Good",
+    "description": "Intact double-glazed units removed during an office retrofit. Multiple sizes; dimensions can be shared.",
+    "reuseIdea": "Greenhouse or partition panels",
+    "pathways": [
+      {
+        "title": "Like-for-like replacement",
+        "sector": "Construction",
+        "description": "Match dimensions and performance ratings for repairs or replacement panels. Handle and transport with suitable protection.",
+        "type": "reuse"
+      },
+      {
+        "title": "Greenhouse glazing",
+        "sector": "Horticulture",
+        "description": "Intact units may be useful for protected growing spaces where dimensions and thermal properties are suitable.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-gypsum-07",
+    "company": "Dragon Board Recovery Ltd",
+    "name": "Clean plasterboard offcuts",
+    "category": "Gypsum",
+    "quantity": 760,
+    "unit": "kg",
+    "location": "Cardiff, UK",
+    "condition": "Good",
+    "description": "Clean, dry offcuts from new-build interiors. No insulation, tiles, or other materials mixed in.",
+    "reuseIdea": "Small infill and patching",
+    "pathways": [
+      {
+        "title": "Non-critical infill",
+        "sector": "Construction",
+        "description": "Reuse suitable whole pieces for small infill or patching where product specifications allow.",
+        "type": "reuse"
+      },
+      {
+        "title": "Gypsum recycling",
+        "sector": "Material recovery",
+        "description": "Keep clean and dry for a specialist plasterboard recycler to recover gypsum for new board or other approved uses.",
+        "type": "cross"
+      }
+    ]
+  },
+  {
+    "id": "mat-asphalt-08",
+    "company": "Pennine Road Materials Ltd",
+    "name": "Planed asphalt arisings",
+    "category": "Asphalt",
+    "quantity": 12,
+    "unit": "tonnes",
+    "location": "Sheffield, UK",
+    "condition": "Needs processing",
+    "description": "Milled asphalt planings from a car park resurfacing project. Kept in a separate stockpile.",
+    "reuseIdea": "Reclaimed asphalt pavement",
+    "pathways": [
+      {
+        "title": "Reclaimed asphalt pavement",
+        "sector": "Road construction",
+        "description": "Process as reclaimed asphalt pavement for suitable road mixes in line with local specifications.",
+        "type": "reuse"
+      },
+      {
+        "title": "Temporary access surfacing",
+        "sector": "Construction",
+        "description": "Potentially useful for temporary hardstanding after grading and checks for contamination and local requirements.",
+        "type": "cross"
+      }
+    ]
+  }
+]

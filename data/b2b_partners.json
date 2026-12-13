@@ -1,0 +1,93 @@
+{
+  "version": "demo-1",
+  "disclaimer": "All organizations and offers below are fictional demo profiles. A suggested match is an introduction to verify, not a confirmed buyer, sale, regulatory approval, or material acceptance.",
+  "projectCompany": {
+    "name": "Willow Grove Developments Ltd",
+    "sector": "Residential construction",
+    "location": "Bristol, UK",
+    "role": "Project owner & seller",
+    "profile": "Demo housing developer coordinating material recovery across a 50-home estate.",
+    "buys": [
+      {"tag": "screened-topsoil", "material": "Screened topsoil", "purpose": "Landscape package procurement; subject to soil specification."},
+      {"tag": "soil-conditioner", "material": "Agricultural soil conditioner", "purpose": "Landscape package procurement; only if the landscape design and soil tests call for it."},
+      {"tag": "recycled-aggregate", "material": "Recycled aggregate", "purpose": "Estate road and sub-base procurement; grading, testing, and project specification required."},
+      {"tag": "reclaimed-timber", "material": "Reclaimed timber", "purpose": "Temporary works or landscape package procurement; condition and intended use checked."},
+      {"tag": "recycled-plastic-pipe", "material": "Recycled plastic pipe", "purpose": "Specified drainage package procurement; product performance and approvals confirmed."}
+    ]
+  },
+  "partners": [
+    {
+      "id": "field-and-furrow",
+      "name": "Field & Furrow Agricultural Cooperative",
+      "sector": "Agriculture & land management",
+      "location": "Somerset, UK",
+      "profile": "Fictional regional cooperative coordinating soil inputs, farm byproducts, and specialist processors.",
+      "buys": [
+        {"tag": "agricultural-gypsum", "material": "Recovered gypsum", "purpose": "Agricultural soil treatment only after specialist recovery, soil assessment, and regulatory checks."},
+        {"tag": "clean-wood-bedding", "material": "Suitable clean wood shavings", "purpose": "Bedding processor review; dry untreated material and appropriate particle size required."},
+        {"tag": "clean-topsoil", "material": "Verified clean topsoil", "purpose": "Land improvement or growing projects; soil test and receiving-site approval required."},
+        {"tag": "excavated-clay", "material": "Tested excavated clay", "purpose": "Referral to a ceramics processor; acceptance depends on composition and testing."}
+      ],
+      "sells": [
+        {"tag": "screened-topsoil", "material": "Screened topsoil", "purpose": "Available for project landscaping after source and quality checks."},
+        {"tag": "soil-conditioner", "material": "Compost and soil conditioner", "purpose": "Available only where the landscape design, product quality, and applicable rules permit."}
+      ]
+    },
+    {
+      "id": "northbank-timber",
+      "name": "Northbank Timber Recovery Ltd",
+      "sector": "Timber recovery & biomass",
+      "location": "Gloucestershire, UK",
+      "profile": "Fictional timber recovery business sorting construction wood into reuse stock and processor-approved fibre streams.",
+      "buys": [
+        {"tag": "clean-wood-bedding", "material": "Suitable clean wood fibre", "purpose": "Dry, untreated, unpainted feedstock only; bedding or processor acceptance and animal-health checks required."},
+        {"tag": "clean-biomass-wood", "material": "Clean untreated wood", "purpose": "Permitted biomass facility review; excludes treated, painted, glued, and contaminated wood."}
+      ],
+      "sells": [
+        {"tag": "reclaimed-timber", "material": "Graded reclaimed timber", "purpose": "Available for approved temporary works or fit-out after grade, condition, and dimensions are checked."}
+      ]
+    },
+    {
+      "id": "avon-aggregate",
+      "name": "Avon Circular Aggregates Ltd",
+      "sector": "Aggregate recovery & road construction",
+      "location": "Bath & North East Somerset, UK",
+      "profile": "Fictional processor producing graded recycled aggregates from accepted clean mineral construction materials.",
+      "buys": [
+        {"tag": "concrete-rubble", "material": "Clean concrete rubble", "purpose": "Separate loads only; processor acceptance, contamination checks, and delivery terms apply."},
+        {"tag": "masonry-offcuts", "material": "Clean masonry offcuts", "purpose": "Material type, contamination, and grading accepted only after processor review."}
+      ],
+      "sells": [
+        {"tag": "recycled-aggregate", "material": "Graded recycled aggregate", "purpose": "Available for project sub-bases when grading, testing, and the engineer's specification permit."}
+      ]
+    },
+    {
+      "id": "repoly-works",
+      "name": "RePoly Circular Works Ltd",
+      "sector": "Plastics recycling & pipe products",
+      "location": "Cardiff, UK",
+      "profile": "Fictional polymer recycler separating selected clean plastics for recycled resin and approved construction-product feedstock.",
+      "buys": [
+        {"tag": "plastic-film", "material": "Clean sorted plastic film", "purpose": "Polymer identified, dry, and sufficiently clean; recycling acceptance confirmed before collection."},
+        {"tag": "hdpe-pipe", "material": "HDPE pipe offcuts", "purpose": "HDPE kept separate from PVC; fittings and contamination removed to the recycler's specification."}
+      ],
+      "sells": [
+        {"tag": "recycled-plastic-pipe", "material": "Recycled-content HDPE pipe", "purpose": "Available only for a specified approved application with verified performance and project acceptance."}
+      ]
+    },
+    {
+      "id": "west-country-metals",
+      "name": "West Country Metals Recovery Ltd",
+      "sector": "Metal recycling & manufacturing",
+      "location": "Newport, UK",
+      "profile": "Fictional metal recovery merchant grading ferrous and non-ferrous scrap for approved downstream processors.",
+      "buys": [
+        {"tag": "ferrous-scrap", "material": "Clean ferrous steel offcuts", "purpose": "Segregated ferrous scrap; grade, contamination, and collection requirements apply."},
+        {"tag": "non-ferrous-scrap", "material": "Sorted copper and aluminium", "purpose": "Copper, aluminium, and alloys must be separated and identified to buyer specification."}
+      ],
+      "sells": [
+        {"tag": "recycled-steel", "material": "Verified recycled steel stock", "purpose": "Supplier documentation and structural/product specifications must be checked before use."}
+      ]
+    }
+  ]
+}

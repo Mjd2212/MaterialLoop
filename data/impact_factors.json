@@ -1,0 +1,140 @@
+{
+  "version": "demo-benchmark-1",
+  "currency": "GBP",
+  "carbonUnit": "kgCO2e",
+  "disclaimer": "Illustrative demo benchmarks only, not project quotations or verified life-cycle assessments. Values vary by specification, market, transport, processing, and material source. Commercial savings must be confirmed from project records. Carbon benefits are indicative avoided-virgin-material estimates for reuse only; recycling outcomes receive no carbon credit in this demo.",
+  "factorsByRule": {
+    "ready-mix-concrete": {
+      "selfReusePotentialPercent": 25,
+      "virginValuePerUnit": 110,
+      "disposalCostPerUnit": 20,
+      "virginCarbonKgPerUnit": 220
+    },
+    "concrete-blocks": {
+      "selfReusePotentialPercent": 40,
+      "virginValuePerUnit": 1.1,
+      "disposalCostPerUnit": 0.12,
+      "virginCarbonKgPerUnit": 0.45
+    },
+    "clay-bricks": {
+      "selfReusePotentialPercent": 35,
+      "virginValuePerUnit": 0.85,
+      "disposalCostPerUnit": 0.08,
+      "virginCarbonKgPerUnit": 0.3
+    },
+    "timber": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 650,
+      "disposalCostPerUnit": 35,
+      "virginCarbonKgPerUnit": 110
+    },
+    "plasterboard": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 8,
+      "disposalCostPerUnit": 20,
+      "virginCarbonKgPerUnit": 4.5
+    },
+    "reinforcing-steel": {
+      "selfReusePotentialPercent": 20,
+      "virginValuePerUnit": 900,
+      "disposalCostPerUnit": 35,
+      "virginCarbonKgPerUnit": 1500
+    },
+    "structural-steel": {
+      "selfReusePotentialPercent": 25,
+      "virginValuePerUnit": 1800,
+      "disposalCostPerUnit": 50,
+      "virginCarbonKgPerUnit": 1900
+    },
+    "roof-tiles": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 2.2,
+      "disposalCostPerUnit": 0.1,
+      "virginCarbonKgPerUnit": 0.8
+    },
+    "window-units": {
+      "selfReusePotentialPercent": 20,
+      "virginValuePerUnit": 230,
+      "disposalCostPerUnit": 15,
+      "virginCarbonKgPerUnit": 95
+    },
+    "insulation": {
+      "selfReusePotentialPercent": 25,
+      "virginValuePerUnit": 9,
+      "disposalCostPerUnit": 12,
+      "virginCarbonKgPerUnit": 5
+    },
+    "excavated-soil": {
+      "selfReusePotentialPercent": 55,
+      "virginValuePerUnit": 12,
+      "disposalCostPerUnit": 18,
+      "virginCarbonKgPerUnit": 2
+    },
+    "asphalt": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 55,
+      "disposalCostPerUnit": 20,
+      "virginCarbonKgPerUnit": 35
+    },
+    "packaging": {
+      "selfReusePotentialPercent": 45,
+      "virginValuePerUnit": 1,
+      "disposalCostPerUnit": 0.6,
+      "virginCarbonKgPerUnit": 1
+    },
+    "delivery-pallets": {
+      "selfReusePotentialPercent": 60,
+      "virginValuePerUnit": 12,
+      "disposalCostPerUnit": 4,
+      "virginCarbonKgPerUnit": 9
+    },
+    "plastic-packaging": {
+      "selfReusePotentialPercent": 10,
+      "virginValuePerUnit": 1.5,
+      "disposalCostPerUnit": 0.8,
+      "virginCarbonKgPerUnit": 2
+    },
+    "plastic-pipe": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 4,
+      "disposalCostPerUnit": 0.8,
+      "virginCarbonKgPerUnit": 3
+    },
+    "copper-aluminium": {
+      "selfReusePotentialPercent": 25,
+      "virginValuePerUnit": 1200,
+      "disposalCostPerUnit": 15,
+      "virginCarbonKgPerUnit": 4500
+    },
+    "excavated-clay": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 8,
+      "disposalCostPerUnit": 20,
+      "virginCarbonKgPerUnit": 1.5
+    },
+    "screened-topsoil": {
+      "selfReusePotentialPercent": 50,
+      "virginValuePerUnit": 22,
+      "disposalCostPerUnit": 18,
+      "virginCarbonKgPerUnit": 3
+    },
+    "recycled-aggregate": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 22,
+      "disposalCostPerUnit": 12,
+      "virginCarbonKgPerUnit": 8
+    },
+    "reclaimed-timber": {
+      "selfReusePotentialPercent": 30,
+      "virginValuePerUnit": 650,
+      "disposalCostPerUnit": 35,
+      "virginCarbonKgPerUnit": 110
+    },
+    "recycled-plastic-pipe": {
+      "selfReusePotentialPercent": 25,
+      "virginValuePerUnit": 4,
+      "disposalCostPerUnit": 0.8,
+      "virginCarbonKgPerUnit": 3
+    }
+  }
+}
