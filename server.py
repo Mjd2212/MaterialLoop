@@ -1033,8 +1033,8 @@ class MaterialHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    if not DATA_FILE.exists():
-        raise FileNotFoundError(f"Seed data not found: {DATA_FILE}")
+    if not DATA_FILE.exists() and not MATERIALS_SEED_FILE.exists():
+        raise FileNotFoundError(f"Seed data not found: {MATERIALS_SEED_FILE}")
     server = ThreadingHTTPServer(("127.0.0.1", PORT), MaterialHandler)
     print(f"AfterBuild is ready at http://127.0.0.1:{PORT}")
     print("Press Ctrl+C to stop the server.")

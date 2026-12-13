@@ -81,6 +81,25 @@ class MaterialApiTests(unittest.TestCase):
             self.assertEqual(response.status, 200)
             self.assertIn(b"material,quantity,unit", response.read())
 
+    def test_server_starts_with_seed_when_private_store_is_absent(self):
+        seed_path = Path(self.temp_dir.name) / "seed-materials.json"
+        seed_path.write_text("[]\n", encoding="utf-8")
+        with (
+            patch.object(server, "DATA_FILE", Path(self.temp_dir.name) / "not-created-yet.json"),
+            patch.object(server, "MATERIALS_SEED_FILE", seed_path),
+            patch.object(server, "ThreadingHTTPServer") as http_server,
+        ):
+            server.main()
+        http_server.assert_called_once_with(("127.0.0.1", server.PORT), server.MaterialHandler)
+
+    def test_server_reports_missing_seed_when_both_stores_are_absent(self):
+        with (
+            patch.object(server, "DATA_FILE", Path(self.temp_dir.name) / "missing-store.json"),
+            patch.object(server, "MATERIALS_SEED_FILE", Path(self.temp_dir.name) / "missing-seed.json"),
+        ):
+            with self.assertRaisesRegex(FileNotFoundError, "missing-seed.json"):
+                server.main()
+
     def test_seed_catalogue_and_filtering(self):
         status, catalogue = self.get_json("/api/materials")
         self.assertEqual(status, 200)
