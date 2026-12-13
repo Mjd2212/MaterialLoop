@@ -4,7 +4,7 @@ Replace the bracketed fields with your public repository and published demo-vide
 
 ## Project name
 
-**Recommended project name: AfterBuild**
+**Selected working name: AfterBuild**
 
 Suggested alternatives:
 
@@ -80,5 +80,6 @@ Say: “The next step is real project data and measured validation. AfterBuild m
 - [x] Create a public repository and add its link above.
 - [x] Review the README for setup steps and ensure the repository contains the full app and tests.
 - [ ] Record and publish the demo video; paste its public link above.
-- [x] Choose the recommended project name, AfterBuild. Check availability before public launch.
+- [x] Select AfterBuild as the working project name.
+- [ ] Check domain, social-handle, repository-name, and trademark availability before public launch.
 - [ ] Submit the Theme Track paragraph above if entering that track.
